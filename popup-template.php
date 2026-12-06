@@ -81,7 +81,7 @@
                                     x-model="form.first_name"
                                     required
                                     autocomplete="given-name"
-                                    class="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                    class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
                                     placeholder="First name"
                                 >
                             </div>
@@ -96,7 +96,7 @@
                                     x-model="form.last_name"
                                     required
                                     autocomplete="family-name"
-                                    class="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                    class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
                                     placeholder="Surname"
                                 >
                             </div>
@@ -112,7 +112,7 @@
                                 x-model="form.email"
                                 required
                                 autocomplete="email"
-                                class="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
                                 placeholder="you@example.com"
                             >
                         </div>
@@ -127,7 +127,7 @@
                                 x-model="form.phone"
                                 required
                                 autocomplete="tel"
-                                class="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
                                 placeholder="+27 00 000 0000"
                             >
                         </div>

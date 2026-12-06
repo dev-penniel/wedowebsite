@@ -929,11 +929,11 @@
             </div>
 
             <div class="revenue-number">
-              <span>$</span>45<span class="million">M+</span>
+              <span></span>45<span class="million">Years</span>
             </div>
 
             <div class="revenue-caption">
-              TRACKED REVENUE GENERATED FOR CLIENTS WORLDWIDE
+              COMBINED EXPERIENCE
             </div>
 
             <div class="chart-visual" aria-hidden="true">
