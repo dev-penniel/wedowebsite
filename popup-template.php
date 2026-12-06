@@ -42,7 +42,7 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
 
                     <div class="absolute bottom-6 left-6 right-6 text-white">
-                        <span class="mb-3 inline-block rounded-full bg-[#E87536] px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                        <span class="mb-3 inline-block bg-[#E87536] px-3 py-1 text-xs font-bold uppercase tracking-wider">
                             WeDo Collective
                         </span>
 
@@ -154,7 +154,7 @@
                         <button
                             type="submit"
                             :disabled="loading"
-                            class="flex w-full items-center justify-center rounded-lg bg-[#E87536] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#cf6229] disabled:cursor-not-allowed disabled:opacity-60"
+                            class="button button-orange"
                         >
                             <span x-show="!loading">I'm interested — Get in touch</span>
                             <span x-show="loading">Submitting...</span>
