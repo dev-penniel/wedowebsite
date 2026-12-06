@@ -1511,6 +1511,8 @@
       </div>
     </footer>
 
+    
+    <?php include 'popup-template.php'; ?>
     <script>
       // Alpine.js state: intentionally small and easy to extend.
       function siteShell() {
