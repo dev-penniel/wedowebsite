@@ -34,7 +34,7 @@
                 <!-- Promotional image -->
                 <div class="relative min-h-[260px] bg-[#171717]">
                     <img
-                        src="assets/images/chatgpt-verification.jpg"
+                        src="assets/images/wedo-ad.jpeg"
                         alt="ChatGPT verification service"
                         class="absolute inset-0 h-full w-full object-cover"
                     >
