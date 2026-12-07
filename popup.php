@@ -19,6 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $firstName = trim($_POST['first_name'] ?? '');
 $lastName  = trim($_POST['last_name'] ?? '');
+$businessName = trim($_POST['business_name'] ?? '');
+$website   = trim($_POST['website'] ?? '');
 $email     = trim($_POST['email'] ?? '');
 $phone     = trim($_POST['phone'] ?? '');
 $website   = trim($_POST['website'] ?? ''); // Honeypot
@@ -89,6 +91,14 @@ $htmlMessage = '
                 <tr>
                     <td style="border-bottom:1px solid #eee;color:#777;">Email</td>
                     <td style="border-bottom:1px solid #eee;">' . e($email) . '</td>
+                </tr>
+                <tr>
+                    <td style="border-bottom:1px solid #eee;color:#777;">Business Name</td>
+                    <td style="border-bottom:1px solid #eee;">' . e($businessName) . '</td>
+                </tr>
+                <tr>
+                    <td style="border-bottom:1px solid #eee;color:#777;">Website</td>
+                    <td style="border-bottom:1px solid #eee;">' . e($website) . '</td>
                 </tr>
                 <tr>
                     <td style="border-bottom:1px solid #eee;color:#777;">Contact Number</td>

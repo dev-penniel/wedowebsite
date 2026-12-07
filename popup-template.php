@@ -102,6 +102,37 @@
                             </div>
                         </div>
 
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="mb-1 block text-xs font-semibold text-gray-700">
+                                    Business Name *
+                                </label>
+                                <input
+                                    type="text"
+                                    name="business_name"
+                                    x-model="form.business_name"
+                                    required
+                                    autocomplete="organization"
+                                    class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                    placeholder="Business Name"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="mb-1 block text-xs font-semibold text-gray-700">
+                                    Website Address 
+                                </label>
+                                <input
+                                    type="text"
+                                    name="website"
+                                    x-model="form.website"
+                                    autocomplete="url"
+                                    class="w-full border border-gray-200 px-3 py-3 text-sm outline-none transition focus:border-[#E87536] focus:ring-2 focus:ring-[#E87536]/20"
+                                    placeholder="https://yourwebsite.com"
+                                >
+                            </div>
+                        </div>
+
                         <div>
                             <label class="mb-1 block text-xs font-semibold text-gray-700">
                                 Email address *
