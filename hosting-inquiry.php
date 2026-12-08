@@ -43,7 +43,7 @@ if ($website !== '' && (!filter_var($website, FILTER_VALIDATE_URL) || !in_array(
     respond(422, ['success' => false, 'message' => 'Please enter a valid website URL, including https://.']);
 }
 
-$to = 'info@wedocollective.co.za';
+$to = 'support@wedocollective.co.za';
 $subject = 'New Hosting Enquiry - WeDo Collective';
 $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $rows = [

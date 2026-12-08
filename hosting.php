@@ -120,7 +120,7 @@
       </div>
     </header>
   <main id="main" class="hosting-main">
-    <section class="hosting-wrap">
+    <section class="hosting-wrap pt-40">
       <div class="hosting-grid">
         <div>
           <div class="hosting-kicker"><i class="fa-solid fa-circle"></i> Web hosting · Coming soon</div>
