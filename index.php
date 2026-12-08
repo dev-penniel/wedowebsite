@@ -74,7 +74,7 @@
           <a
             class="nav-link"
             target="_Blank"
-            href="https://billing.wedocollective.co.za/"
+            href="hosting.php"
             >Web Hosting</a
           >
           <a class="nav-link" href="#services">Services</a>
