@@ -1,0 +1,31 @@
+@extends('layouts.auth')
+
+@section('title', 'Reset password')
+
+@section('content')
+    <div class="auth-shell">
+        <div class="auth-card">
+            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.18em] text-muted hover:text-orange">
+                ← Back to sign in
+            </a>
+
+            <h1 class="mt-8 font-display text-3xl font-semibold tracking-tight">Forgot your password?</h1>
+            <p class="mt-2 text-sm leading-6 text-muted">Enter your email address and we'll send you a secure reset link.</p>
+
+            @if (session('status'))
+                <div class="mt-5 border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800">{{ session('status') }}</div>
+            @endif
+
+            <form action="{{ route('password.email') }}" method="post" class="mt-8 space-y-5">
+                @csrf
+                <div>
+                    <label for="email" class="auth-label">Email address</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" class="auth-input" />
+                    @error('email')<p class="auth-error">{{ $message }}</p>@enderror
+                </div>
+
+                <button type="submit" class="button button-dark w-full justify-center">Email reset link <span>↗</span></button>
+            </form>
+        </div>
+    </div>
+@endsection
