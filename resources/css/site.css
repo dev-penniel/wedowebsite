@@ -931,6 +931,7 @@
       .form-panel {
         background: #f7f6f2;
         padding: 36px;
+        min-width: 0;
       }
       .form-grid {
         display: grid;

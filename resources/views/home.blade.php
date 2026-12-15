@@ -117,9 +117,11 @@
                         {!! highlight_word(setting('home.services_title'), setting('home.services_highlight')) !!}
                     </h2>
                 </div>
-                <a href="{{ route('services') }}" class="text-link hidden text-white md:inline-flex">
-                    Explore Our Services <span aria-hidden="true">↗</span>
-                </a>
+                <div class="hidden md:block">
+                    <a href="{{ route('services') }}" class="text-link text-white">
+                        Explore Our Services <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
 
             <div class="home-services-grid mt-16">

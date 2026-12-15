@@ -45,6 +45,21 @@ test('the main navigation links to the services page', function () {
         ->assertSee('Services');
 });
 
+test('the header contact bar exposes phone, email, whatsapp and social links', function () {
+    $defaults = config('wedo.defaults');
+    $whatsapp = 'https://wa.me/'.preg_replace('/\D+/', '', $defaults['site.phone_link']);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('header-topbar', false)
+        ->assertSee('href="tel:'.$defaults['site.phone_link'].'"', false)
+        ->assertSee('href="mailto:'.$defaults['site.email'].'"', false)
+        ->assertSee('href="'.$whatsapp.'"', false)
+        ->assertSee('href="'.$defaults['site.social_facebook'].'"', false)
+        ->assertSee('href="'.$defaults['site.social_instagram'].'"', false)
+        ->assertSee('href="'.$defaults['site.social_tiktok'].'"', false);
+});
+
 test('the hosting page renders its interest form', function () {
     $this->get('/hosting')
         ->assertOk()

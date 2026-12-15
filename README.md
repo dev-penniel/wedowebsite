@@ -260,3 +260,4 @@ tests/Feature/             Pest coverage for the critical paths
 - Do not commit `.env`, credentials or production data.
 - Analytics demo data is local-only; production starts with an empty analytics dataset.
 - The `legacy/` directory is reference material and is not served by Laravel.
+- Header styles live in `resources/css/header.css`. Navigation uses "The Seasons" when it is installed or licensed and loaded via the `@font-face` block in that file; otherwise it falls back to Cormorant Garamond from Google Fonts. The header logo is editable separately with the `site.header_logo` setting (defaults to the cropped `images/wedologo-header.svg`), while `site.logo` remains the full brand mark used for structured data.
