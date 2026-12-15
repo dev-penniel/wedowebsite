@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
+use App\Services\PostContent;
 use App\Support\Seo\SeoData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -156,15 +157,13 @@ class BlogController extends Controller
      */
     protected function renderBody(string $body): array
     {
-        $html = Str::markdown($body, [
-            'html_input' => 'strip',
-            'allow_unsafe_links' => false,
-        ]);
+        $html = PostContent::toHtml($body);
 
         $toc = [];
         $used = [];
 
-        $html = preg_replace_callback('/<h([23])>(.*?)<\/h\1>/s', function (array $match) use (&$toc, &$used) {
+        $html = preg_replace_callback('/<h([2-4])>(.*?)<\/h\1>/s', function (array $match) use (&$toc, &$used) {
+            $level = (int) $match[1];
             $title = trim(strip_tags($match[2]));
             $base = Str::slug($title) ?: 'section';
             $id = $base;
@@ -175,9 +174,12 @@ class BlogController extends Controller
             }
 
             $used[] = $id;
-            $toc[] = ['level' => (int) $match[1], 'id' => $id, 'title' => $title];
 
-            return '<h'.$match[1].' id="'.e($id).'">'.$match[2].'</h'.$match[1].'>';
+            if ($level <= 3 && $title !== '') {
+                $toc[] = ['level' => $level, 'id' => $id, 'title' => $title];
+            }
+
+            return '<h'.$level.' id="'.e($id).'">'.$match[2].'</h'.$level.'>';
         }, $html);
 
         return [$html, $toc];

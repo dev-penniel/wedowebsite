@@ -14,7 +14,6 @@
     --header-navy: #1a355d;
     --header-navy-deep: #0f2340;
     --header-line: rgba(255, 255, 255, 0.12);
-    --header-logo-width: 136px;
 }
 
 /* To use the real The Seasons typeface, place the licensed font files in
@@ -198,14 +197,18 @@
     align-items: center;
 }
 
-.brand-logo {
-    display: block;
-    width: var(--header-logo-width);
-    height: auto;
-    max-width: 100%;
+.brand-lockup .brand-logo {
+    width: auto;
+    height: 50px;
+    max-width: none;
     object-fit: contain;
     object-position: left center;
-    transition: width 0.35s ease;
+}
+
+@media (max-width: 767px) {
+    .brand-lockup .brand-logo {
+        height: 44px;
+    }
 }
 
 .header-nav {
@@ -468,28 +471,12 @@
         min-height: 78px;
         padding-block: 8px;
     }
-
-    :root {
-        --header-logo-width: 146px;
-    }
-
-    .site-header.is-scrolled {
-        --header-logo-width: 132px;
-    }
 }
 
 @media (min-width: 1024px) {
     .header-main__inner {
         min-height: 80px;
         padding-block: 4px;
-    }
-
-    :root {
-        --header-logo-width: 150px;
-    }
-
-    .site-header.is-scrolled {
-        --header-logo-width: 138px;
     }
 
     .header-socials {
@@ -529,14 +516,6 @@
     .header-main__inner {
         min-height: 82px;
         padding-block: 0;
-    }
-
-    :root {
-        --header-logo-width: 168px;
-    }
-
-    .site-header.is-scrolled {
-        --header-logo-width: 146px;
     }
 
     .header-nav {

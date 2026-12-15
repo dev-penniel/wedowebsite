@@ -1,6 +1,6 @@
 {{-- Homepage hero illustration: one connected WEDO digital ecosystem. --}}
-<div class="hero-ecosystem" data-reveal data-delay="120" role="img" aria-label="A connected WEDO digital ecosystem showing a website, domain names, cloud hosting, applications, AI and business growth.">
-    <svg class="eco-svg" viewBox="0 0 680 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<div class="hero-ecosystem" data-reveal data-delay="120" role="img" aria-label="A connected WEDO digital ecosystem showing a website, domain names, cloud hosting, applications, ChatGPT Business verification and business growth.">
+    <svg class="eco-svg" viewBox="0 0 680 620" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
         <defs>
             <linearGradient id="ecoFrame" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#24456f" />
@@ -66,12 +66,46 @@
 
         {{-- Connected network ------------------------------------------ --}}
         <g class="eco-links" fill="none" stroke-linecap="round">
-            <path class="eco-link" pathLength="1" d="M466 392 C 380 360 200 310 70 224" stroke="#ff6600" stroke-opacity="0.68" stroke-width="1.35" style="--link-order: 1" />
-            <path class="eco-link" pathLength="1" d="M466 392 C 400 460 330 486 246 470" stroke="#1a355d" stroke-opacity="0.45" stroke-width="1.25" style="--link-order: 2" />
-            <path class="eco-link" pathLength="1" d="M466 392 C 440 442 418 458 392 474" stroke="#ff6600" stroke-opacity="0.6" stroke-width="1.25" style="--link-order: 3" />
-            <path class="eco-link" pathLength="1" d="M466 392 C 486 440 500 470 512 490" stroke="#1a355d" stroke-opacity="0.4" stroke-width="1.25" style="--link-order: 4" />
-            <path class="eco-link" pathLength="1" d="M466 392 C 486 370 520 360 556 354" stroke="#1a355d" stroke-opacity="0.4" stroke-width="1.25" style="--link-order: 5" />
-            <path class="eco-link" pathLength="1" d="M466 392 C 482 320 494 240 518 182" stroke="#1a355d" stroke-opacity="0.36" stroke-width="1.25" style="--link-order: 6" />
+            <path id="eco-link-1" class="eco-link" pathLength="1" d="M466 392 C 380 360 200 310 70 224" stroke="#ff6600" stroke-opacity="0.68" stroke-width="1.35" style="--link-order: 1" />
+            <path id="eco-link-2" class="eco-link" pathLength="1" d="M466 392 C 400 460 330 486 246 470" stroke="#1a355d" stroke-opacity="0.45" stroke-width="1.25" style="--link-order: 2" />
+            <path id="eco-link-3" class="eco-link" pathLength="1" d="M466 392 C 440 442 418 458 392 474" stroke="#ff6600" stroke-opacity="0.6" stroke-width="1.25" style="--link-order: 3" />
+            <path id="eco-link-4" class="eco-link" pathLength="1" d="M466 392 C 486 440 500 470 512 490" stroke="#1a355d" stroke-opacity="0.4" stroke-width="1.25" style="--link-order: 4" />
+            <path id="eco-link-5" class="eco-link" pathLength="1" d="M466 392 C 486 370 520 360 556 354" stroke="#1a355d" stroke-opacity="0.4" stroke-width="1.25" style="--link-order: 5" />
+            <path id="eco-link-6" class="eco-link" pathLength="1" d="M466 392 C 482 320 494 240 518 174" stroke="#1a355d" stroke-opacity="0.36" stroke-width="1.25" style="--link-order: 6" />
+        </g>
+
+        {{-- Signals travelling from the hub to each node -------------- --}}
+        <g class="eco-packets" fill="#ff6600">
+            <circle class="eco-packet" r="2.4">
+                <animateMotion dur="2.8s" begin="-0.4s" repeatCount="indefinite">
+                    <mpath href="#eco-link-1" xlink:href="#eco-link-1" />
+                </animateMotion>
+            </circle>
+            <circle class="eco-packet" r="2.1">
+                <animateMotion dur="3.5s" begin="-1.6s" repeatCount="indefinite">
+                    <mpath href="#eco-link-2" xlink:href="#eco-link-2" />
+                </animateMotion>
+            </circle>
+            <circle class="eco-packet" r="2" fill="#ff6600" fill-opacity="0.8">
+                <animateMotion dur="3.1s" begin="-0.9s" repeatCount="indefinite">
+                    <mpath href="#eco-link-3" xlink:href="#eco-link-3" />
+                </animateMotion>
+            </circle>
+            <circle class="eco-packet" r="1.9">
+                <animateMotion dur="3.8s" begin="-2.3s" repeatCount="indefinite">
+                    <mpath href="#eco-link-4" xlink:href="#eco-link-4" />
+                </animateMotion>
+            </circle>
+            <circle class="eco-packet" r="2" fill="#ff6600" fill-opacity="0.85">
+                <animateMotion dur="3.3s" begin="-1.1s" repeatCount="indefinite">
+                    <mpath href="#eco-link-5" xlink:href="#eco-link-5" />
+                </animateMotion>
+            </circle>
+            <circle class="eco-packet" r="2.2">
+                <animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite">
+                    <mpath href="#eco-link-6" xlink:href="#eco-link-6" />
+                </animateMotion>
+            </circle>
         </g>
 
         {{-- Ambient contact shadows ------------------------------------ --}}
@@ -81,11 +115,11 @@
             <ellipse cx="568" cy="532" rx="72" ry="15" />
             <ellipse cx="147" cy="550" rx="118" ry="20" />
             <ellipse cx="386" cy="598" rx="112" ry="18" />
-            <ellipse cx="520" cy="190" rx="56" ry="13" />
+            <ellipse cx="520" cy="180" rx="56" ry="13" />
         </g>
 
         {{-- Domain registry -------------------------------------------- --}}
-        <g class="eco-item eco-domains" style="--sx: 14px; --sy: -9px; --sr: 3deg; --order: 2">
+        <g class="eco-item eco-domains" style="--sx: 14px; --sy: -9px; --sr: 3deg; --order: 2; --fx: -4px; --fy: 2px">
             <text x="28" y="88" font-size="9" font-weight="700" letter-spacing="0.18em" fill="#616b78" opacity="0.85">DOMAINS</text>
 
             <g transform="rotate(-4 70 113)">
@@ -113,14 +147,14 @@
                 <circle cx="34" cy="197" r="5" fill="none" stroke="#1a355d" stroke-opacity="0.55" stroke-width="0.9" />
                 <ellipse cx="34" cy="197" rx="2.1" ry="5" fill="none" stroke="#1a355d" stroke-opacity="0.4" stroke-width="0.7" />
                 <path d="M29.4 195.4h9.2M29.4 198.6h9.2" stroke="#1a355d" stroke-opacity="0.35" stroke-width="0.7" />
-                <text x="45" y="201" font-size="9.5" font-weight="700" fill="#1a355d">.co.ls</text>
+                <text x="45" y="201" font-size="9.5" font-weight="700" fill="#1a355d">.co.za</text>
                 <circle class="eco-success" cx="106" cy="197" r="6" fill="#ff6600" />
                 <path class="eco-success" d="M103.2 197l2 2.1 3.8-4.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </g>
         </g>
 
         {{-- Website / browser ----------------------------------------- --}}
-        <g class="eco-item eco-browser" style="--sx: -10px; --sy: 12px; --sr: -2.2deg; --order: 0">
+        <g class="eco-item eco-browser" style="--sx: -10px; --sy: 12px; --sr: -2.2deg; --order: 0; --fx: 3px; --fy: -2px">
             <rect x="124" y="136" width="340" height="258" rx="16" fill="url(#ecoFrame)" />
             <path d="M140 136h308a16 16 0 0 1 16 16v14H124v-14a16 16 0 0 1 16-16z" fill="#0e2240" />
             <circle cx="144" cy="151" r="3" fill="#f4ebe1" opacity="0.35" />
@@ -128,7 +162,7 @@
             <circle cx="168" cy="151" r="3" fill="#f4ebe1" opacity="0.18" />
             <rect x="238" y="144" width="112" height="14" rx="7" fill="#1b3a61" />
             <path d="M245 151.4v-1.6a2 2 0 0 1 4 0v1.6M244.4 151.4h5.2v3.2h-5.2z" fill="#f4ebe1" opacity="0.55" />
-            <text x="296" y="153.6" text-anchor="middle" font-size="6.4" fill="#f4ebe1" opacity="0.72">wedo.co.ls</text>
+            <text x="296" y="153.6" text-anchor="middle" font-size="6.4" fill="#f4ebe1" opacity="0.72">wedo.co.za</text>
             <rect x="132" y="166" width="324" height="220" rx="8" fill="url(#ecoScreen)" />
 
             <g clip-path="url(#ecoBrowserClip)">
@@ -162,7 +196,7 @@
                     <rect x="376" y="236" width="34" height="2" rx="1" fill="#ffffff" opacity="0.28" />
                     <rect x="376" y="241" width="22" height="2" rx="1" fill="#ffffff" opacity="0.28" />
                     <circle cx="408" cy="212" r="6" fill="#ff6600" fill-opacity="0.9" />
-                    <text x="370" y="286" text-anchor="middle" font-size="4.6" fill="#f4ebe1" opacity="0.6">wedo.co.ls</text>
+                    <text x="370" y="286" text-anchor="middle" font-size="4.6" fill="#f4ebe1" opacity="0.6">wedo.co.za</text>
                 </g>
 
                 <path d="M144 308h298" stroke="#1a355d" stroke-opacity="0.1" />
@@ -181,31 +215,34 @@
             <circle cx="239" cy="381" r="2" fill="#ff6600" opacity="0.5" />
         </g>
 
-        {{-- AI node --------------------------------------------------- --}}
-        <g class="eco-item eco-ai" style="--sx: 16px; --sy: -12px; --sr: 5deg; --order: 4">
-            <g transform="rotate(4 520 128)">
-                <circle class="eco-orbit" cx="520" cy="128" r="62" fill="none" stroke="#ff6600" stroke-opacity="0.22" stroke-dasharray="2 7" />
-                <rect x="468" y="76" width="104" height="104" rx="26" fill="#ffffff" stroke="#1a355d" stroke-opacity="0.1" />
-                <rect x="488" y="96" width="64" height="64" rx="18" fill="url(#ecoNavy)" />
-                <g transform="translate(505.5 113.5) scale(1.45)" fill="#ffffff">
-                    <path d="M11.248 18.25q-.825 0-1.568-.314a4.3 4.3 0 0 1-1.32-.874 4 4 0 0 1-1.304.214 4 4 0 0 1-2.046-.544 4.27 4.27 0 0 1-1.518-1.485 4 4 0 0 1-.56-2.095q0-.48.131-1.04A4.4 4.4 0 0 1 2.04 10.71a4.07 4.07 0 0 1 .017-3.4 4.2 4.2 0 0 1 1.056-1.418 3.8 3.8 0 0 1 1.6-.842 3.9 3.9 0 0 1 .76-1.683q.593-.759 1.451-1.188a4.04 4.04 0 0 1 1.832-.429q.825 0 1.567.313.742.314 1.32.875a4 4 0 0 1 1.304-.215q1.106 0 2.046.545a4.14 4.14 0 0 1 1.501 1.485q.578.941.578 2.095 0 .48-.132 1.04.66.61 1.023 1.419.363.792.363 1.666 0 .892-.38 1.717a4.3 4.3 0 0 1-1.072 1.435 3.8 3.8 0 0 1-1.584.825 3.8 3.8 0 0 1-.775 1.683 4.06 4.06 0 0 1-1.436 1.188 4.04 4.04 0 0 1-1.832.429m-4.076-2.062q.825 0 1.435-.347l3.103-1.782a.36.36 0 0 0 .164-.313v-1.42L7.881 14.62a.67.67 0 0 1-.726 0l-3.118-1.798a.5.5 0 0 1-.017.115v.198q0 .841.396 1.551.413.693 1.139 1.089a3.2 3.2 0 0 0 1.617.412m.165-2.69a.4.4 0 0 0 .181.05q.083 0 .165-.05l1.238-.71-3.977-2.31a.7.7 0 0 1-.363-.643v-3.58q-.825.362-1.32 1.122a2.9 2.9 0 0 0-.495 1.65q0 .809.413 1.55.412.743 1.072 1.123zm3.91 3.663q.875 0 1.585-.396a2.96 2.96 0 0 0 1.534-2.64v-3.564a.32.32 0 0 0-.165-.297l-1.254-.726v4.604a.7.7 0 0 1-.363.643l-3.119 1.799a3 3 0 0 0 1.783.577m.627-6.039V8.878L10.01 7.822 8.129 8.878v2.244l1.881 1.056zM7.057 5.859a.7.7 0 0 1 .363-.644l3.119-1.798a3 3 0 0 0-1.782-.578q-.874 0-1.584.396A2.96 2.96 0 0 0 6.05 4.324a3.07 3.07 0 0 0-.396 1.551v3.547q0 .199.165.314l1.237.726zm8.383 7.887q.825-.364 1.303-1.123.495-.758.495-1.65a3.15 3.15 0 0 0-.412-1.55q-.413-.743-1.073-1.123l-3.086-1.782q-.099-.065-.181-.049a.3.3 0 0 0-.165.05l-1.238.692 3.993 2.327a.6.6 0 0 1 .264.264.64.64 0 0 1 .1.363zm-3.317-8.382a.63.63 0 0 1 .726 0l3.135 1.831v-.297q0-.792-.396-1.501a2.86 2.86 0 0 0-1.105-1.155q-.71-.43-1.65-.43-.825 0-1.436.347L8.294 5.941a.36.36 0 0 0-.165.314v1.418z" />
+        {{-- AI verification node -------------------------------------- --}}
+        <g class="eco-item eco-ai" style="--sx: 16px; --sy: -12px; --sr: 5deg; --order: 4; --fx: 4px; --fy: -3px">
+            <g transform="rotate(4 520 120)">
+                <circle class="eco-orbit" cx="520" cy="120" r="62" fill="none" stroke="#ff6600" stroke-opacity="0.22" stroke-dasharray="2 7" />
+                <rect x="468" y="68" width="104" height="104" rx="26" fill="#ffffff" stroke="#1a355d" stroke-opacity="0.1" />
+                <rect x="488" y="88" width="64" height="64" rx="18" fill="url(#ecoNavy)" />
+                <path d="M520 100l11 4.1v9.6c0 7.6-4.6 12.5-11 15.3-6.4-2.8-11-7.7-11-15.3v-9.6z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M514.4 120.6l3.9 3.9 7.2-8.1" fill="none" stroke="#ff6600" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="528" y="132" width="26" height="16" rx="8" fill="url(#ecoOrange)" />
+                <text x="541" y="143.2" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">AI</text>
+                <g>
+                    <circle class="eco-success" cx="552" cy="96" r="8.5" fill="#ff6600" stroke="#ffffff" stroke-width="2.4" />
+                    <path class="eco-success" d="M548.4 96l2.6 2.6 4.8-5.4" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </g>
-                <rect x="528" y="140" width="26" height="16" rx="8" fill="url(#ecoOrange)" />
-                <text x="541" y="151.2" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">AI</text>
-                <circle class="eco-success" cx="558" cy="88" r="4" fill="#ff6600" stroke="#ffffff" stroke-width="2" />
             </g>
-            <text x="520" y="198" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1a355d" opacity="0.7">OpenAI</text>
+            <text x="520" y="188" text-anchor="middle" font-size="9" font-weight="700" fill="#1a355d" opacity="0.8">ChatGPT Business</text>
+            <text x="520" y="197.6" text-anchor="middle" font-size="6.4" font-weight="700" letter-spacing="0.03em" fill="#ff6600" opacity="0.95">Verified workspace</text>
         </g>
 
         {{-- Applications dashboard ------------------------------------ --}}
-        <g class="eco-item eco-app" style="--sx: 16px; --sy: 8px; --sr: 4deg; --order: 3">
+        <g class="eco-item eco-app" style="--sx: 16px; --sy: 8px; --sr: 4deg; --order: 3; --fx: -3px; --fy: 3px">
             <g transform="rotate(1.5 560 278)">
                 <rect x="468" y="206" width="184" height="144" rx="16" fill="#ffffff" stroke="#1a355d" stroke-opacity="0.1" />
                 <text x="486" y="228" font-size="8" font-weight="700" letter-spacing="0.16em" fill="#1a355d" opacity="0.65">APPLICATIONS</text>
                 <circle cx="618" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
                 <circle cx="624" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
                 <circle cx="630" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
-                <text x="486" y="260" font-size="24" font-weight="700" fill="#1a355d">12</text>
+                <text x="486" y="260" class="eco-counter" font-size="24" font-weight="700" fill="#1a355d" data-count-to="12">12</text>
                 <text x="516" y="252" font-size="6" fill="#616b78">active builds</text>
                 <text x="516" y="261" font-size="6" fill="#ff6600">+3 this quarter</text>
                 <g fill="#1a355d" opacity="0.13">
@@ -226,7 +263,7 @@
         </g>
 
         {{-- Mobile application ---------------------------------------- --}}
-        <g class="eco-item eco-phone" style="--sx: 14px; --sy: 14px; --sr: 5deg; --order: 5">
+        <g class="eco-item eco-phone" style="--sx: 14px; --sy: 14px; --sr: 5deg; --order: 5; --fx: 3px; --fy: 2px">
             <g transform="rotate(-3 567 427)">
                 <rect x="512" y="334" width="110" height="186" rx="22" fill="url(#ecoNavy)" />
                 <rect x="520" y="346" width="94" height="162" rx="15" fill="url(#ecoScreen)" />
@@ -279,7 +316,7 @@
         </g>
 
         {{-- Cloud hosting --------------------------------------------- --}}
-        <g class="eco-item eco-server" style="--sx: -16px; --sy: 12px; --sr: -4deg; --order: 4">
+        <g class="eco-item eco-server" style="--sx: -16px; --sy: 12px; --sr: -4deg; --order: 4; --fx: -4px; --fy: 2px">
             <g transform="rotate(-1.5 147 476)">
                 <rect x="48" y="414" width="198" height="124" rx="16" fill="#ffffff" stroke="#1a355d" stroke-opacity="0.1" />
                 <text x="66" y="437" font-size="8.5" font-weight="700" letter-spacing="0.16em" fill="#1a355d" opacity="0.65">CLOUD HOSTING</text>
@@ -320,11 +357,11 @@
         </g>
 
         {{-- Digital growth -------------------------------------------- --}}
-        <g class="eco-item eco-growth" style="--sx: 12px; --sy: 16px; --sr: 3deg; --order: 6">
+        <g class="eco-item eco-growth" style="--sx: 12px; --sy: 16px; --sr: 3deg; --order: 6; --fx: 3px; --fy: 3px">
             <g transform="rotate(1.5 386 533)">
                 <rect x="286" y="476" width="200" height="114" rx="16" fill="#ffffff" stroke="#1a355d" stroke-opacity="0.1" />
                 <text x="304" y="500" font-size="8.5" font-weight="700" letter-spacing="0.16em" fill="#1a355d" opacity="0.65">DIGITAL GROWTH</text>
-                <text x="304" y="529" font-size="22" font-weight="700" fill="#1a355d"><tspan fill="#ff6600">+</tspan>148%</text>
+                <text x="304" y="529" class="eco-counter" font-size="22" font-weight="700" fill="#1a355d"><tspan fill="#ff6600">+</tspan><tspan data-count-to="148">148</tspan>%</text>
                 <text x="304" y="540" font-size="5.8" fill="#616b78">year on year</text>
 
                 <g fill="#1a355d" opacity="0.09">
@@ -338,6 +375,12 @@
                 <path class="eco-spark" pathLength="1" d="M384 562 C 398 558 404 546 416 548 C 428 550 434 532 446 534 C 456 536 462 520 468 514" fill="none" stroke="url(#ecoOrange)" stroke-width="2.2" stroke-linecap="round" />
                 <circle class="eco-success" cx="468" cy="514" r="3.4" fill="#ff6600" stroke="#ffffff" stroke-width="1.5" />
             </g>
+        </g>
+
+        {{-- Hub ripples ------------------------------------------------ --}}
+        <g class="eco-ripples" fill="none" stroke="#ff6600">
+            <circle class="eco-ripple" cx="466" cy="392" r="16" stroke-width="1.4" />
+            <circle class="eco-ripple eco-ripple--late" cx="466" cy="392" r="16" stroke-width="1.1" />
         </g>
 
         {{-- Ecosystem hub --------------------------------------------- --}}
@@ -359,7 +402,7 @@
             <circle class="eco-pin" cx="392" cy="474" r="3.4" fill="#ffffff" stroke="#ff6600" stroke-width="1.6" />
             <circle class="eco-pin" cx="512" cy="490" r="3.2" fill="#ffffff" stroke="#1a355d" stroke-width="1.5" />
             <circle class="eco-pin" cx="556" cy="354" r="3.2" fill="#ffffff" stroke="#1a355d" stroke-width="1.5" />
-            <circle class="eco-pin" cx="520" cy="184" r="3.4" fill="#ffffff" stroke="#ff6600" stroke-width="1.6" />
+            <circle class="eco-pin" cx="520" cy="174" r="3.4" fill="#ffffff" stroke="#ff6600" stroke-width="1.6" />
         </g>
 
         {{-- Quiet brand sparkles -------------------------------------- --}}

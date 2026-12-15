@@ -6,10 +6,11 @@
    AI and growth nodes around it, and a single orange hub linking them.
 
    Animation: a 16s "chaos to cohesion" loop. Pieces start softly scattered and
-   disconnected, settle into the ecosystem, then reveal the success states
-   (registered domains, deployment, live servers and the growth curve) before
-   dissolving back to the opening frame. Only transform/opacity/stroke-dash are
-   animated, so the loop stays lightweight.
+   disconnected, settle into the ecosystem, drift gently while the success
+   states appear (registered domains, deployment, verified ChatGPT Business,
+   live servers and the growth curve), then dissolve back to the opening frame.
+   Small signal dots travel from the hub to each node. Only transform, opacity
+   and stroke-dash are animated, so the loop stays lightweight.
    ========================================================================== */
 
 /* Canvas ---------------------------------------------------------------- */
@@ -30,6 +31,11 @@
     user-select: none;
 }
 
+/* Keeps the counting digits from jittering while they tick up. */
+.eco-counter {
+    font-variant-numeric: tabular-nums;
+}
+
 /* The existing reveal observer adds .is-visible when the hero enters view.
    Hold the loop there so it always plays from the opening frame on screen
    and costs nothing while the illustration is below the fold. */
@@ -42,7 +48,11 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: eco-settle 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-    animation-delay: calc(var(--order, 0) * 0.12s);
+    /* A short positive stagger gives the scene a choreographed arrival. The
+       backwards fill holds the opening (hidden) frame during the delay so
+       nothing flashes drawn before its animation starts. */
+    animation-delay: calc(var(--order, 0) * 0.1s);
+    animation-fill-mode: backwards;
     will-change: opacity, transform;
 }
 
@@ -62,14 +72,20 @@
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
     animation: eco-link 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    animation-delay: calc(var(--link-order, 1) * 0.08s);
+    animation-delay: calc(var(--link-order, 1) * 0.09s);
+    animation-fill-mode: backwards;
+}
+
+.eco-packet {
+    animation: eco-packet 16s linear infinite;
 }
 
 .eco-pin {
     transform-box: fill-box;
     transform-origin: center;
     animation: eco-pin 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-    animation-delay: 0.18s;
+    animation-delay: 0.2s;
+    animation-fill-mode: backwards;
 }
 
 .eco-orbit {
@@ -86,7 +102,23 @@
 .eco-hub {
     transform-box: fill-box;
     transform-origin: center;
-    animation: eco-hub 7s ease-in-out infinite;
+    animation:
+        eco-hub 7s ease-in-out infinite,
+        eco-hub-fade 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.eco-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-ripple 4.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.eco-ripples {
+    animation: eco-ripples-fade 16s linear infinite;
+}
+
+.eco-ripple--late {
+    animation-delay: -2.2s;
 }
 
 .eco-led {
@@ -106,44 +138,56 @@
 /* Chaos → cohesion ------------------------------------------------------ */
 @keyframes eco-settle {
     0% {
-        opacity: 0.12;
-        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.95);
+        opacity: 0;
+        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.94);
     }
-    5% {
-        opacity: 0.3;
+    6% {
+        opacity: 0.28;
     }
-    12% {
-        opacity: 0.52;
-        transform: translate(calc(var(--sx, 0px) * 0.55), calc(var(--sy, 0px) * 0.55))
-            rotate(calc(var(--sr, 0deg) * 0.55)) scale(0.975);
+    14% {
+        opacity: 0.9;
+        transform: translate(calc(var(--sx, 0px) * 0.3), calc(var(--sy, 0px) * 0.3))
+            rotate(calc(var(--sr, 0deg) * 0.4)) scale(1.01);
     }
-    22%,
-    80% {
+    20%,
+    30% {
         opacity: 1;
         transform: translate(0, 0) rotate(0deg) scale(1);
     }
-    90% {
-        opacity: 0.35;
-        transform: translate(calc(var(--sx, 0px) * 0.5), calc(var(--sy, 0px) * 0.5))
-            rotate(calc(var(--sr, 0deg) * 0.5)) scale(0.98);
+    /* A barely-there drift keeps the settled scene alive without distraction. */
+    42% {
+        transform: translate(var(--fx, 0px), var(--fy, 0px)) rotate(0deg) scale(1);
     }
-    98%,
+    54% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    66% {
+        transform: translate(calc(var(--fx, 0px) * -0.7), calc(var(--fy, 0px) * -0.7)) rotate(0deg) scale(1);
+    }
+    78% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    88% {
+        opacity: 0.4;
+    }
+    97%,
     100% {
-        opacity: 0.12;
-        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.95);
+        opacity: 0;
+        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.94);
     }
 }
 
 @keyframes eco-link {
     0%,
-    10% {
+    8% {
         stroke-dashoffset: 1;
         opacity: 0;
     }
-    16% {
-        opacity: 0.2;
+    14% {
+        opacity: 0.35;
     }
-    30%,
+    26%,
     80% {
         stroke-dashoffset: 0;
         opacity: 1;
@@ -155,13 +199,32 @@
     }
 }
 
+@keyframes eco-packet {
+    0%,
+    26% {
+        opacity: 0;
+    }
+    32%,
+    72% {
+        opacity: 0.95;
+    }
+    79%,
+    100% {
+        opacity: 0;
+    }
+}
+
 @keyframes eco-pin {
     0%,
-    28% {
+    24% {
         opacity: 0;
-        transform: scale(0.4);
+        transform: scale(0.3);
     }
-    36%,
+    32% {
+        opacity: 1;
+        transform: scale(1.22);
+    }
+    38%,
     80% {
         opacity: 1;
         transform: scale(1);
@@ -175,32 +238,36 @@
 
 @keyframes eco-success {
     0%,
-    30% {
+    28% {
         opacity: 0;
-        transform: translateY(5px) scale(0.94);
+        transform: translateY(6px) scale(0.7);
+    }
+    34% {
+        opacity: 1;
+        transform: translateY(-1px) scale(1.08);
     }
     40%,
-    80% {
+    78% {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
-    90%,
+    88%,
     100% {
         opacity: 0;
-        transform: translateY(4px) scale(0.97);
+        transform: translateY(3px) scale(0.9);
     }
 }
 
 @keyframes eco-spark {
     0%,
-    32% {
+    30% {
         stroke-dashoffset: 1;
         opacity: 0;
     }
-    40% {
+    38% {
         opacity: 1;
     }
-    56%,
+    58%,
     80% {
         stroke-dashoffset: 0;
         opacity: 1;
@@ -226,6 +293,51 @@
     }
     50% {
         transform: scale(1.04);
+    }
+}
+
+@keyframes eco-hub-fade {
+    0%,
+    4% {
+        opacity: 0;
+    }
+    14%,
+    88% {
+        opacity: 1;
+    }
+    97%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes eco-ripple {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    12% {
+        opacity: 0.45;
+    }
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(2.05);
+    }
+}
+
+@keyframes eco-ripples-fade {
+    0%,
+    22% {
+        opacity: 0;
+    }
+    30%,
+    82% {
+        opacity: 1;
+    }
+    92%,
+    100% {
+        opacity: 0;
     }
 }
 
@@ -279,6 +391,7 @@
     .hero-ecosystem .eco-pin,
     .hero-ecosystem .eco-orbit,
     .hero-ecosystem .eco-hub,
+    .hero-ecosystem .eco-ripple,
     .hero-ecosystem .eco-led,
     .hero-ecosystem .eco-twinkle {
         animation: none !important;
@@ -301,5 +414,11 @@
     .hero-ecosystem .eco-spark {
         stroke-dashoffset: 0;
         opacity: 1;
+    }
+
+    /* SMIL travels regardless of CSS, so hide the packets and rings outright. */
+    .hero-ecosystem .eco-packet,
+    .hero-ecosystem .eco-ripples {
+        display: none;
     }
 }

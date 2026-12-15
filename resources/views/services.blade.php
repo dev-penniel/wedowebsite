@@ -115,9 +115,6 @@
                 <a href="{{ route('home') }}#audit" class="button button-orange">
                     Request a free AUDIT <span aria-hidden="true">↗</span>
                 </a>
-                <a href="mailto:{{ setting('site.email') }}" class="button button-dark">
-                    Contact Us <span aria-hidden="true">↗</span>
-                </a>
             </div>
         </div>
     </section>

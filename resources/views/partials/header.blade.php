@@ -26,8 +26,6 @@
         ['name' => 'Instagram', 'icon' => 'fa-brands fa-instagram', 'url' => setting('site.social_instagram')],
         ['name' => 'TikTok', 'icon' => 'fa-brands fa-tiktok', 'url' => setting('site.social_tiktok')],
     ], fn (array $social) => filled($social['url']));
-
-    $headerLogo = setting('site.header_logo') ?: setting('site.logo');
 @endphp
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +72,7 @@
     <div class="header-main">
         <div class="header-shell header-main__inner">
             <a href="{{ route('home') }}" class="brand-lockup" aria-label="{{ setting('site.name') }} home">
-                <img src="{{ media_url($headerLogo) }}" alt="{{ setting('site.name') }}" class="brand-logo" width="168" height="80" />
+                <img src="{{ media_url(setting('site.logo')) }}" alt="{{ setting('site.name') }}" class="brand-logo" width="43" height="20" />
             </a>
 
             <nav class="header-nav" aria-label="Main navigation">

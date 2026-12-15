@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\PostContent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -170,12 +171,14 @@ class Post extends Model
             return $this->excerpt;
         }
 
-        return Str::limit(strip_tags(Str::markdown($this->body)), 160);
+        $text = trim(preg_replace('/\s+/u', ' ', strip_tags(PostContent::toHtml($this->body ?? ''))) ?? '');
+
+        return Str::limit($text, 160);
     }
 
     public function readingMinutes(): int
     {
-        $words = str_word_count(strip_tags($this->body ?: ''));
+        $words = str_word_count(strip_tags(PostContent::toHtml($this->body ?: '')));
         $minutes = (int) ceil($words / 200);
 
         return max(1, $this->reading_time ?: $minutes);
@@ -212,7 +215,7 @@ class Post extends Model
                 $post->slug = static::uniqueSlug($post->title, $post->id);
             }
 
-            $words = str_word_count(strip_tags((string) $post->body));
+            $words = str_word_count(strip_tags(PostContent::toHtml((string) $post->body)));
             $post->reading_time = max(1, (int) ceil($words / 200));
 
             if ($post->status === self::STATUS_PUBLISHED && ! $post->published_at) {

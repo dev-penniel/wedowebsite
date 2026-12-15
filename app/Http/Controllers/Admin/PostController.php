@@ -8,9 +8,11 @@ use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
 use App\Services\MediaService;
+use App\Services\PostContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class PostController extends Controller
@@ -125,6 +127,14 @@ class PostController extends Controller
         ]);
 
         unset($data['featured_upload']);
+
+        $data['body'] = PostContent::forStorage($data['body']);
+
+        if (! PostContent::hasContent($data['body'])) {
+            throw ValidationException::withMessages([
+                'body' => 'Write some content for the article body.',
+            ]);
+        }
 
         $data['is_featured'] = $request->boolean('is_featured');
         $data['show_in_sitemap'] = $request->boolean('show_in_sitemap');
