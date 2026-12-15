@@ -137,85 +137,6 @@ body {
     color: var(--navy);
 }
 
-.hero-method {
-    position: relative;
-    width: 100%;
-    max-width: 520px;
-    justify-self: end;
-    border: 1px solid var(--navy);
-    background: #fff;
-    box-shadow: 18px 18px 0 var(--cream-deep);
-}
-
-.hero-method-top,
-.hero-method-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 16px 20px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: var(--navy);
-}
-
-.hero-method-top {
-    border-bottom: 1px solid var(--navy);
-    background: #fff;
-}
-
-.hero-method-bottom {
-    border-top: 1px solid rgba(26, 53, 93, 0.22);
-    background: #fff;
-    color: rgba(26, 53, 93, 0.55);
-}
-
-.method-step {
-    display: grid;
-    grid-template-columns: 42px 1fr 24px;
-    align-items: center;
-    gap: 12px;
-    min-height: 116px;
-    padding: 24px 20px;
-}
-
-.method-number,
-.method-mark {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-.method-mark {
-    justify-self: end;
-    font-size: 20px;
-}
-
-.method-label {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-}
-
-.method-step-navy {
-    background: var(--navy);
-    color: #fff;
-}
-
-.method-step-cream {
-    background: var(--cream);
-    color: var(--navy);
-    border-top: 1px solid rgba(26, 53, 93, 0.15);
-}
-
-.method-step-orange {
-    background: var(--orange);
-    color: var(--navy);
-}
-
 .hero-bottom-bar {
     position: static;
     display: flex;
@@ -1040,11 +961,6 @@ body.popup-open {
 
 /* Responsive ------------------------------------------------------- */
 @media (max-width: 1279px) {
-    .hero-method {
-        max-width: 620px;
-        justify-self: start;
-    }
-
     .team-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1094,15 +1010,6 @@ body.popup-open {
 
     .hero-title {
         font-size: clamp(2.85rem, 14vw, 4.8rem);
-    }
-
-    .hero-method {
-        box-shadow: 10px 10px 0 var(--cream-deep);
-    }
-
-    .method-step {
-        min-height: 96px;
-        padding: 20px 16px;
     }
 
     .hero-bottom-bar {
@@ -1174,16 +1081,5 @@ body.popup-open {
 
     .popup-scroll .p-4 {
         padding: 12px;
-    }
-
-    .method-step {
-        grid-template-columns: 32px 1fr 18px;
-        padding: 17px 13px;
-    }
-
-    .hero-method-top,
-    .hero-method-bottom {
-        padding: 13px 14px;
-        font-size: 8px;
     }
 }

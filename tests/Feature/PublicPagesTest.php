@@ -16,6 +16,10 @@ test('the homepage renders the approved brand copy, sections and structured data
         ->assertSee('id="audit"', false)
         ->assertSee('id="team"', false)
         ->assertSee('application/ld+json', false)
+        ->assertSee('hero-ecosystem', false)
+        ->assertSee('eco-svg', false)
+        ->assertSee('A connected WEDO digital ecosystem', false)
+        ->assertDontSee('hero-method', false)
         ->assertSee('Request a free AUDIT', false);
 });
 

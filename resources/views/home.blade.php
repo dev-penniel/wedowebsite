@@ -44,31 +44,7 @@
                 </div>
             </div>
 
-            <aside class="hero-method" data-reveal data-delay="120" aria-label="The Uncomplicate-it approach">
-                <div class="hero-method-top">
-                    <span>UNCOMPLICATE-IT.</span>
-                    <span>WEDO / 01—03</span>
-                </div>
-                <div class="method-step method-step-navy">
-                    <span class="method-number">01</span>
-                    <span class="method-label">WeDo this</span>
-                    <span class="method-mark">✳</span>
-                </div>
-                <div class="method-step method-step-cream">
-                    <span class="method-number">02</span>
-                    <span class="method-label">Let US Explain..</span>
-                    <span class="method-mark">✳</span>
-                </div>
-                <div class="method-step method-step-orange">
-                    <span class="method-number">03</span>
-                    <span class="method-label">Why YOU need this...</span>
-                    <span class="method-mark">↗</span>
-                </div>
-                <div class="hero-method-bottom">
-                    <span>UNCOMPLICATE-IT.</span>
-                    <span>WEDO COLLECTIVE</span>
-                </div>
-            </aside>
+            @include('partials.hero-ecosystem')
         </div>
 
         <div class="hero-bottom-bar">

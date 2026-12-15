@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Homepage hero — WEDO digital ecosystem
+   --------------------------------------------------------------------------
+   One connected illustration replaces the old "WeDo this" card. The scene is
+   deliberately layered: a website mock-up at the centre, domain, hosting, app,
+   AI and growth nodes around it, and a single orange hub linking them.
+
+   Animation: a 16s "chaos to cohesion" loop. Pieces start softly scattered and
+   disconnected, settle into the ecosystem, then reveal the success states
+   (registered domains, deployment, live servers and the growth curve) before
+   dissolving back to the opening frame. Only transform/opacity/stroke-dash are
+   animated, so the loop stays lightweight.
+   ========================================================================== */
+
+/* Canvas ---------------------------------------------------------------- */
+.hero-ecosystem {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    justify-self: end;
+}
+
+.eco-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* The existing reveal observer adds .is-visible when the hero enters view.
+   Hold the loop there so it always plays from the opening frame on screen
+   and costs nothing while the illustration is below the fold. */
+.hero-ecosystem:not(.is-visible) .eco-svg * {
+    animation-play-state: paused;
+}
+
+/* Shared scene pieces --------------------------------------------------- */
+.eco-item {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-settle 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    animation-delay: calc(var(--order, 0) * 0.12s);
+    will-change: opacity, transform;
+}
+
+.eco-success {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-success 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.eco-spark {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: eco-spark 16s cubic-bezier(0.33, 0, 0.2, 1) infinite;
+}
+
+.eco-link {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: eco-link 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: calc(var(--link-order, 1) * 0.08s);
+}
+
+.eco-pin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-pin 16s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    animation-delay: 0.18s;
+}
+
+.eco-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-orbit 120s linear infinite;
+}
+
+.eco-orbit-slow {
+    animation-duration: 180s;
+    animation-direction: reverse;
+}
+
+.eco-hub {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-hub 7s ease-in-out infinite;
+}
+
+.eco-led {
+    animation: eco-led 2.8s ease-in-out infinite alternate;
+}
+
+.eco-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eco-twinkle 6s ease-in-out infinite;
+}
+
+.eco-twinkle--late {
+    animation-delay: -2.5s;
+}
+
+/* Chaos → cohesion ------------------------------------------------------ */
+@keyframes eco-settle {
+    0% {
+        opacity: 0.12;
+        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.95);
+    }
+    5% {
+        opacity: 0.3;
+    }
+    12% {
+        opacity: 0.52;
+        transform: translate(calc(var(--sx, 0px) * 0.55), calc(var(--sy, 0px) * 0.55))
+            rotate(calc(var(--sr, 0deg) * 0.55)) scale(0.975);
+    }
+    22%,
+    80% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    90% {
+        opacity: 0.35;
+        transform: translate(calc(var(--sx, 0px) * 0.5), calc(var(--sy, 0px) * 0.5))
+            rotate(calc(var(--sr, 0deg) * 0.5)) scale(0.98);
+    }
+    98%,
+    100% {
+        opacity: 0.12;
+        transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.95);
+    }
+}
+
+@keyframes eco-link {
+    0%,
+    10% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    16% {
+        opacity: 0.2;
+    }
+    30%,
+    80% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    90%,
+    100% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+}
+
+@keyframes eco-pin {
+    0%,
+    28% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    36%,
+    80% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    90%,
+    100% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+@keyframes eco-success {
+    0%,
+    30% {
+        opacity: 0;
+        transform: translateY(5px) scale(0.94);
+    }
+    40%,
+    80% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    90%,
+    100% {
+        opacity: 0;
+        transform: translateY(4px) scale(0.97);
+    }
+}
+
+@keyframes eco-spark {
+    0%,
+    32% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    40% {
+        opacity: 1;
+    }
+    56%,
+    80% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    90%,
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+/* Ambient motion -------------------------------------------------------- */
+@keyframes eco-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes eco-hub {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes eco-led {
+    from {
+        opacity: 0.35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes eco-twinkle {
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+}
+
+/* Responsive ------------------------------------------------------------ */
+@media (max-width: 1279px) {
+    .hero-ecosystem {
+        justify-self: center;
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-ecosystem {
+        max-width: 460px;
+    }
+}
+
+@media (max-width: 479px) {
+    .hero-ecosystem {
+        max-width: 100%;
+    }
+}
+
+/* Accessibility --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .hero-ecosystem .eco-item,
+    .hero-ecosystem .eco-success,
+    .hero-ecosystem .eco-spark,
+    .hero-ecosystem .eco-link,
+    .hero-ecosystem .eco-pin,
+    .hero-ecosystem .eco-orbit,
+    .hero-ecosystem .eco-hub,
+    .hero-ecosystem .eco-led,
+    .hero-ecosystem .eco-twinkle {
+        animation: none !important;
+    }
+
+    .hero-ecosystem .eco-item,
+    .hero-ecosystem .eco-success,
+    .hero-ecosystem .eco-pin,
+    .hero-ecosystem .eco-led,
+    .hero-ecosystem .eco-twinkle {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-ecosystem .eco-link {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    .hero-ecosystem .eco-spark {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
