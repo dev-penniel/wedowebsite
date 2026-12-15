@@ -8,7 +8,7 @@
 }
 
 .admin-sidebar {
-  background: #11110f;
+  background: #1a355d;
   color: #fff;
 }
 
@@ -30,8 +30,8 @@
 }
 
 .admin-nav-link.is-active {
-  background: rgba(251, 92, 24, 0.14);
-  color: #fb5c18;
+  background: rgba(255, 102, 0, 0.14);
+  color: #ff6600;
 }
 
 .admin-nav-link svg {
@@ -42,7 +42,7 @@
 
 .admin-card {
   background: #fff;
-  border: 1px solid rgba(17, 17, 15, 0.09);
+  border: 1px solid rgba(26, 53, 93, 0.09);
   border-radius: 10px;
 }
 
@@ -60,7 +60,7 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: rgba(251, 92, 24, 0.07);
+  background: rgba(255, 102, 0, 0.07);
 }
 
 .a-label {
@@ -84,8 +84,8 @@
 }
 
 .a-input:focus {
-  border-color: #fb5c18;
-  box-shadow: 0 0 0 3px rgba(251, 92, 24, 0.1);
+  border-color: #ff6600;
+  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
 }
 
 .a-input::placeholder {
@@ -115,7 +115,7 @@ select.a-input {
 }
 
 .a-btn-primary {
-  background: #11110f;
+  background: #1a355d;
   color: #fff;
 }
 
@@ -124,12 +124,12 @@ select.a-input {
 }
 
 .a-btn-orange {
-  background: #fb5c18;
-  color: #11110f;
+  background: #ff6600;
+  color: #1a355d;
 }
 
 .a-btn-orange:hover {
-  background: #ff7337;
+  background: #ff7a1f;
 }
 
 .a-btn-ghost {
@@ -139,7 +139,7 @@ select.a-input {
 }
 
 .a-btn-ghost:hover {
-  border-color: #11110f;
+  border-color: #1a355d;
 }
 
 .a-btn-danger {
@@ -237,7 +237,7 @@ select.a-input {
   font-size: 1.35rem;
   margin: 28px 0 10px;
   font-weight: 600;
-  color: #11110f;
+  color: #1a355d;
 }
 
 .a-prose h3 {
@@ -245,7 +245,7 @@ select.a-input {
   font-size: 1.1rem;
   margin: 20px 0 8px;
   font-weight: 600;
-  color: #11110f;
+  color: #1a355d;
 }
 
 .a-prose p {
@@ -273,7 +273,7 @@ select.a-input {
 }
 
 .a-prose blockquote {
-  border-left: 3px solid #fb5c18;
+  border-left: 3px solid #ff6600;
   padding-left: 14px;
   margin: 18px 0;
   color: #5d5b54;

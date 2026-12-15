@@ -17,6 +17,7 @@ class SitemapController extends Controller
             $urls = [];
 
             $urls[] = $this->entry(route('home'), now(), '1.0', 'weekly');
+            $urls[] = $this->entry(route('services'), now(), '0.9', 'monthly');
             $urls[] = $this->entry(route('hosting'), Page::where('slug', 'hosting')->value('updated_at') ?? now(), '0.6', 'monthly');
             $urls[] = $this->entry(route('blog.index'), Post::visible()->max('updated_at') ?? now(), '0.9', 'daily');
 

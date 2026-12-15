@@ -25,7 +25,7 @@
             <img src="{{ media_url(setting('site.logo')) }}" alt="{{ setting('site.name') }}" class="brand-logo" width="150" height="34" />
         </a>
 
-        <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+        <nav class="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
             @foreach ($navItems as $item)
                 <a
                     class="nav-link {{ $isActive($item->url) ? 'is-active' : '' }}"
@@ -36,12 +36,14 @@
             @endforeach
         </nav>
 
-        <a href="{{ route('home') }}#audit" class="button button-dark hidden lg:inline-flex" data-track="cta_click" data-track-label="header-audit">
-            Request Audit <span aria-hidden="true">↗</span>
-        </a>
+        <div class="hidden xl:block">
+            <a href="{{ route('home') }}#audit" class="button button-dark" data-track="cta_click" data-track-label="header-audit">
+                Request Audit <span aria-hidden="true">↗</span>
+            </a>
+        </div>
 
         <button
-            class="menu-toggle lg:hidden"
+            class="menu-toggle xl:hidden"
             @click="menuOpen = !menuOpen"
             :aria-expanded="menuOpen.toString()"
             aria-controls="mobile-menu"
@@ -56,7 +58,7 @@
 
     <div
         id="mobile-menu"
-        class="mobile-menu lg:hidden"
+        class="mobile-menu xl:hidden"
         x-cloak
         x-show="menuOpen"
         x-transition.opacity.duration.180ms

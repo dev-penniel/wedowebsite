@@ -86,6 +86,7 @@ test('the sitemap includes live articles and the robots file points to it', func
     $this->get('/sitemap.xml')
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+        ->assertSee(route('services'), false)
         ->assertSee($live->url(), false)
         ->assertDontSee($draft->url(), false);
 

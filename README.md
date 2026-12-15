@@ -81,6 +81,7 @@ The local seeder also generates 90 days of analytics demo data so the dashboard 
 | URL | Purpose |
 | --- | --- |
 | `/` | Homepage |
+| `/services` | Services overview (seven Uncomplicate-it service bands) |
 | `/hosting` | Hosting interest page |
 | `/journal` | Journal index |
 | `/journal/{slug}` | Article |
@@ -226,7 +227,7 @@ Tests run against an in-memory SQLite database (see `phpunit.xml`).
    * * * * * cd /path/to/site && php artisan schedule:run >> /dev/null 2>&1
    ```
 
-8. After deployment, verify `/`, `/hosting`, `/journal`, `/sitemap.xml`, `/robots.txt` and `/admin/login`.
+8. After deployment, verify `/`, `/services`, `/hosting`, `/journal`, `/sitemap.xml`, `/robots.txt` and `/admin/login`.
 
 The application uses database-backed cache, sessions and queues in production. Run `php artisan migrate` on each deploy and clear cached settings only when configuration changes (`php artisan cache:clear`).
 

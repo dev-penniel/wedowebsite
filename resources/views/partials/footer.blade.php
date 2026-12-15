@@ -1,20 +1,24 @@
 @php
     $footerColumns = [
         'Services' => \App\Models\NavigationItem::forLocation('footer_services'),
-        'Academy' => \App\Models\NavigationItem::forLocation('footer_academy'),
         'Company' => \App\Models\NavigationItem::forLocation('footer_company'),
     ];
     $socials = [
-        'Facebook' => setting('site.social_facebook'),
-        'Instagram' => setting('site.social_instagram'),
-        'TikTok' => setting('site.social_tiktok'),
-        'LinkedIn' => setting('site.social_linkedin'),
-    ];
-    $socialIcons = [
-        'Facebook' => 'fab fa-facebook-f',
-        'Instagram' => 'fab fa-instagram',
-        'TikTok' => 'fab fa-tiktok',
-        'LinkedIn' => 'fab fa-linkedin-in',
+        'Facebook' => [
+            'url' => setting('site.social_facebook'),
+            'label' => 'WeDo Creative (@wedo.cr8)',
+            'icon' => 'fab fa-facebook-f',
+        ],
+        'Instagram' => [
+            'url' => setting('site.social_instagram'),
+            'label' => '@wedo.cr8',
+            'icon' => 'fab fa-instagram',
+        ],
+        'TikTok' => [
+            'url' => setting('site.social_tiktok'),
+            'label' => '@wedo.cr8',
+            'icon' => 'fab fa-tiktok',
+        ],
     ];
 @endphp
 
@@ -23,22 +27,23 @@
         <div class="footer-top grid gap-12 lg:grid-cols-[1.2fr_.8fr]">
             <div>
                 <img src="{{ media_url(setting('site.footer_logo')) }}" alt="{{ setting('site.name') }}" class="footer-brand" width="170" height="40" loading="lazy" />
-                <p class="max-w-[460px] text-sm leading-7 text-white/55">
+                <p class="mt-7 max-w-[500px] text-sm leading-7 text-white/60">
                     {{ setting('footer.description') }}
                 </p>
+                <p class="footer-brand-line mt-6">{{ setting('home.hero_brand_line') }}</p>
             </div>
             <div class="footer-cta">
                 <span class="eyebrow eyebrow-light">{{ setting('footer.cta_eyebrow') }}</span>
                 <h2 class="mt-5 font-display text-3xl font-semibold tracking-tight md:text-4xl">
                     {{ setting('footer.cta_heading') }}
                 </h2>
-                <a href="{{ setting('footer.cta_url') }}" class="button button-orange mt-7" data-track="cta_click" data-track-label="footer-strategy-call">
-                    {{ setting('footer.cta_label') }} <span>↗</span>
+                <a href="{{ setting('footer.cta_url') }}" class="button button-orange mt-7" data-track="cta_click" data-track-label="footer-contact">
+                    {{ setting('footer.cta_label') }} <span aria-hidden="true">↗</span>
                 </a>
             </div>
         </div>
 
-        <div class="footer-links mt-20 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="footer-links mt-20 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-2 xl:grid-cols-[1.2fr_.8fr_1fr]">
             @foreach ($footerColumns as $heading => $links)
                 <div class="footer-column">
                     <h3>{{ $heading }}</h3>
@@ -48,17 +53,19 @@
                 </div>
             @endforeach
 
-            <div class="footer-column">
+            <div class="footer-column footer-contact">
                 <h3>Contact</h3>
+                <a href="{{ setting('site.website') }}">{{ setting('site.website_label') }}</a>
                 <a href="mailto:{{ setting('site.email') }}">{{ setting('site.email') }}</a>
                 <a href="tel:{{ setting('site.phone_link') }}">{{ setting('site.phone') }}</a>
                 <span class="footer-location">{{ setting('site.location') }}</span>
 
-                <div class="footer-socials">
-                    @foreach ($socials as $network => $url)
-                        @if ($url)
-                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $network }}">
-                                <i class="{{ $socialIcons[$network] }}" aria-hidden="true"></i>
+                <div class="footer-social-list">
+                    @foreach ($socials as $network => $social)
+                        @if ($social['url'])
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer">
+                                <span class="footer-social-icon"><i class="{{ $social['icon'] }}" aria-hidden="true"></i></span>
+                                <span><small>{{ $network }}</small>{{ $social['label'] }}</span>
                             </a>
                         @endif
                     @endforeach

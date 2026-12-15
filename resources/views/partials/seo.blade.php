@@ -8,7 +8,7 @@
 <meta name="description" content="{{ $seo->description }}" />
 <link rel="canonical" href="{{ $seo->canonical }}" />
 <meta name="robots" content="{{ $seo->robots }}" />
-<meta name="theme-color" content="#11110f" />
+<meta name="theme-color" content="#1A355D" />
 <meta name="color-scheme" content="light" />
 
 <meta property="og:site_name" content="{{ $siteName }}" />

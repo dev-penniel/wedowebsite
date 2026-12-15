@@ -14,11 +14,13 @@ return [
         // Brand & contact
         'site.name' => 'WeDo Collective',
         'site.legal_name' => 'WeDo Creative Agency',
-        'site.tagline' => 'Performance Marketing Engineered for Growth',
-        'site.description' => 'WeDo Collective engineers performance marketing, brand growth and data-driven acceleration for ambitious businesses.',
+        'site.tagline' => 'Step Up in the Digital Space',
+        'site.description' => 'We help businesses get found online and in AI search, set up reliable websites and hosting, and build simple systems that save time and drive sales.',
         'site.email' => 'info@wedocollective.co.za',
-        'site.phone' => '+27 62 035 5158',
+        'site.phone' => '062 035 5158',
         'site.phone_link' => '+27620355158',
+        'site.website' => 'https://www.wedocollective.co.za',
+        'site.website_label' => 'www.wedocollective.co.za',
         'site.location' => 'South Africa · Working worldwide',
         'site.logo' => 'images/wedologo.svg',
         'site.footer_logo' => 'images/wedologo-footer.svg',
@@ -30,136 +32,68 @@ return [
         'site.social_linkedin' => '',
 
         // Homepage – hero
-        'home.hero_eyebrow' => 'PERFORMANCE · STRATEGY · GROWTH',
-        'home.hero_title' => 'Performance marketing engineered for scalable revenue.',
-        'home.hero_highlight' => 'engineered',
-        'home.hero_subtitle' => 'Master the next generation of digital marketing. From generative engine optimization to algorithmic growth frameworks, our executive modules transform ambitious teams into industry leaders.',
-        'home.hero_cta_label' => 'View Courses',
-        'home.hero_cta_url' => '#academy',
-        'home.hero_secondary_label' => 'Explore what we do',
-        'home.hero_secondary_url' => '#services',
-        'home.hero_footnote' => 'Built for ambitious brands ready to move forward.',
-        'home.hero_bar_items' => ['INDEPENDENT THINKING.', 'MEASURABLE OUTCOMES.', 'BUILT TO SCALE.'],
+        'home.hero_eyebrow' => 'Uncomplicate-it.',
+        'home.hero_title' => 'Step Up in the Digital Space',
+        'home.hero_highlight' => 'Step Up',
+        'home.hero_subtitle' => 'Let’s Uncomplicate your digital presence and needs. WeDo all the heavy tech stuff.',
+        'home.hero_brand_line' => 'WeDo — Creative Collective of specialized digital experts.',
+        'home.hero_intro' => 'We help businesses get found online and in AI search, set up reliable websites and hosting, and build simple systems that save time and drive sales.',
+        'home.hero_cta_label' => 'Explore Our Services',
+        'home.hero_cta_url' => '/services',
+        'home.hero_secondary_label' => 'Request a free AUDIT',
+        'home.hero_secondary_url' => '#audit',
+        'home.hero_bar_items' => ['WeDo this', 'Let US Explain..', 'Why YOU need this...'],
+
+        // Homepage – about
+        'home.about_eyebrow' => 'Who We Are',
+        'home.about_title' => 'WeDo — Creative Collective of Specialized Digital Experts',
+        'home.about_body' => 'Most digital agencies bury business owners in confusing jargon, complicated reports, and disconnected tools. We take the opposite approach: Uncomplicate-it.
+
+We combine clean, standout design with practical marketing, AI search visibility, reliable website hosting, and custom business systems. Whether you need more customers finding you online or simpler tools to run your daily operations, we handle all the heavy tech stuff so you can focus on running your business.',
 
         // Homepage – services
-        'home.services_eyebrow' => 'WHAT WE DO',
-        'home.services_title' => 'Our Capabilities',
-        'home.services_highlight' => 'Capabilities',
-        'home.services_lead' => '',
-        'home.service_cards' => [
-            [
-                'kicker' => 'RELIABILITY',
-                'title' => 'Web Hosting',
-                'description' => 'Secure, high-performance hosting solutions built for speed, reliability, and the growth of your digital presence.',
-                'art' => 'hosting',
-                'link' => '/hosting',
-            ],
-            [
-                'kicker' => 'CREATIVITY',
-                'title' => 'Web Design',
-                'description' => 'Beautiful, conversion-focused websites that communicate your brand, engage audiences, and turn visitors into customers.',
-                'art' => 'design',
-                'link' => '#audit',
-            ],
-            [
-                'kicker' => 'PERFORMANCE',
-                'title' => 'Paid Media & Marketing',
-                'description' => 'Strategic Google and Meta campaigns, digital marketing, and audience targeting designed to increase visibility and drive measurable growth.',
-                'art' => 'paid',
-                'link' => '#audit',
-            ],
-            [
-                'kicker' => 'INNOVATION',
-                'title' => 'Development',
-                'description' => 'Custom web applications, business systems, and digital solutions engineered to automate operations and solve complex challenges.',
-                'art' => 'development',
-                'link' => '#audit',
-            ],
-            [
-                'kicker' => 'VISIBILITY',
-                'title' => 'SEO & GEO Growth',
-                'description' => 'Search engine optimization and generative engine strategies that improve rankings, strengthen discoverability, and expand organic reach.',
-                'art' => 'search',
-                'link' => '#audit',
-            ],
-            [
-                'kicker' => 'CONVERSION',
-                'title' => 'E-Commerce',
-                'description' => 'Powerful online storefronts, seamless shopping experiences, and integrated payment solutions built to turn products into sales.',
-                'art' => 'commerce',
-                'link' => '#audit',
-            ],
-        ],
-
-        // Homepage – statement
-        'home.statement_eyebrow' => 'THE WEDO APPROACH',
-        'home.statement_copy' => 'We build scalable marketing engines backed by transparent analytics, proprietary optimization models, and',
-        'home.statement_highlight' => 'zero binding long-term contracts.',
-
-        // Homepage – academy
-        'home.academy_eyebrow' => "LEARN WHAT'S NEXT",
-        'home.academy_title' => 'WeDo Academy',
-        'home.academy_highlight' => 'Academy',
-        'home.academy_lead' => 'Industry-led courses in digital marketing, search visibility, software development, and AI built for teams ready to scale.',
-        'home.academy_body' => 'Hands-on cohorts, technical workshops, and battle-tested playbooks designed to turn complex digital skills into real business growth.',
-        'home.academy_cta_label' => 'Explore the Academy',
-        'home.academy_cta_url' => '#contact',
-        'home.academy_strip' => ['GENERATIVE ENGINE OPTIMIZATION', 'SEMANTIC BRAND AUTHORITY', 'PREDICTIVE AUDIENCE MAPPING'],
+        'home.services_eyebrow' => 'What WeDo',
+        'home.services_title' => 'Our Services',
+        'home.services_highlight' => 'Services',
 
         // Homepage – why
-        'home.why_eyebrow' => 'THE DIFFERENCE',
-        'home.why_title' => 'Why WeDo',
-        'home.why_highlight' => 'WeDo',
-        'home.why_lead' => "Growth is not guesswork. It's a system of clear decisions, rigorous execution and measurable progress.",
+        'home.why_eyebrow' => 'Why Us',
+        'home.why_title' => 'Why Us',
+        'home.why_highlight' => 'Us',
+        'home.why_lead' => '',
         'home.why_cards' => [
             [
-                'title' => 'Transparent ROI',
-                'description' => 'Real-time client dashboards track every dollar spent directly against pipeline revenue and verifiable conversion metrics.',
+                'title' => 'Plain English, Zero Jargon',
+                'description' => 'We translate complex tech and AI into clear business steps you actually understand—no confusing buzzwords.',
             ],
             [
-                'title' => 'Flexible Retainer Partnerships',
-                'description' => 'Retainer solutions tailored to your business needs, with clear deliverables, dedicated support, and the flexibility to scale as your goals evolve.',
+                'title' => 'Everything Under One Roof',
+                'description' => 'From your domain, hosting, and website to AI visibility and custom software, you deal with one accountable team.',
             ],
             [
-                'title' => 'AI Search Models',
-                'description' => 'Dynamic intent mapping and algorithmic semantic optimization capture high-value organic traffic ahead of competitor curves.',
+                'title' => 'Built Around Real Enquiries & Sales',
+                'description' => 'We focus on practical improvements that bring in leads, save admin hours, and grow your bottom line.',
             ],
             [
-                'title' => 'Growth Squad',
-                'description' => 'Dedicated senior strategists, copywriters, and performance engineers integrated directly into your growth stack.',
+                'title' => 'Design Meets Practical Tech',
+                'description' => 'You get standout creative design backed by reliable technical systems that work smoothly behind the scenes.',
             ],
         ],
 
-        // Homepage – results
-        'home.results_eyebrow' => 'EXPERIENCE THAT DELIVERS',
-        'home.results_title' => 'Decades of expertise. One shared vision.',
-        'home.results_highlight' => 'One shared vision.',
-        'home.results_lead' => 'We deploy quantitative growth frameworks that systematically maximize ROAS across multi-channel campaigns with rigorous conversion tracking and full attribution.
-
-Our team brings together decades of experience across technology, marketing, commercial strategy and business development.
-
-Our collective experience spans over digital development, business growth, marketing strategy and commercial operations across diverse industries.
-
-We don\'t just bring ideas to the table. We bring the experience, technical capability and strategic thinking make them happen.',
-        'home.results_stat' => '45',
-        'home.results_stat_label' => 'COMBINED EXPERIENCE',
-        'home.results_cta_label' => 'Request a free AUDIT',
-        'home.results_cta_url' => '#audit',
-
         // Homepage – audit section
-        'home.audit_eyebrow' => 'PERFORMANCE AUDIT',
-        'home.audit_title' => 'Request Your Free Growth Audit',
-        'home.audit_highlight' => 'Free Growth Audit',
-        'home.audit_copy' => 'Submit your website details and primary business goals below. Our growth strategists will analyze your acquisition funnel, SEO visibility, and conversion bottlenecks.',
+        'home.audit_eyebrow' => 'DIGITAL & WEBSITE HEALTH CHECKUPS',
+        'home.audit_title' => 'Request a free AUDIT',
+        'home.audit_highlight' => 'free AUDIT',
+        'home.audit_copy' => 'A practical, plain-English health check of your website, Google presence, and AI visibility—showing how you compare to competitors, what’s broken or slow, and what needs urgent attention first.',
         'home.audit_aside' => 'Clarity before commitment.',
-        'home.audit_aside_strong' => "Let's find your next growth lever.",
+        'home.audit_aside_strong' => "Let’s find your next growth lever.",
 
         // Footer
-        'footer.description' => 'Performance marketing, brand engineering, and data-driven acceleration for high-growth enterprises and ambitious brands worldwide.',
-        'footer.cta_eyebrow' => "LET'S MAKE THE NEXT MOVE",
-        'footer.cta_heading' => 'Stay Ahead of the Curve',
-        'footer.cta_label' => 'Book Strategy Call',
-        'footer.cta_url' => 'mailto:info@wedocollective.co.za?subject=Strategy%20Call',
+        'footer.description' => 'We help businesses get found online and in AI search, set up reliable websites and hosting, and build simple systems that save time and drive sales.',
+        'footer.cta_eyebrow' => 'Uncomplicate-it.',
+        'footer.cta_heading' => 'Step Up in the Digital Space',
+        'footer.cta_label' => 'Contact Us',
+        'footer.cta_url' => 'mailto:info@wedocollective.co.za',
 
         // Hosting page
         'hosting.eyebrow' => 'WEB HOSTING · COMING SOON',
@@ -194,8 +128,8 @@ We don\'t just bring ideas to the table. We bring the experience, technical capa
 
         // SEO
         'seo.title_suffix' => '— WeDo Collective',
-        'seo.default_title' => 'WeDo Collective — Performance Marketing Engineered for Growth',
-        'seo.default_description' => 'WeDo Collective engineers performance marketing, brand growth and data-driven acceleration for ambitious businesses.',
+        'seo.default_title' => 'WeDo Collective — Step Up in the Digital Space',
+        'seo.default_description' => 'We help businesses get found online and in AI search, set up reliable websites and hosting, and build simple systems that save time and drive sales.',
         'seo.default_og_image' => 'images/wedo-ad.jpeg',
         'seo.twitter_handle' => '',
         'seo.robots' => "User-agent: *\nAllow: /\n\nSitemap: /sitemap.xml",
@@ -216,6 +150,122 @@ We don\'t just bring ideas to the table. We bring the experience, technical capa
         // Inquiries
         'contact.notify_email' => env('MAIL_ENQUIRY_TO', 'info@wedocollective.co.za'),
         'contact.notify_name' => 'WeDo Collective',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Management-approved website content
+    |--------------------------------------------------------------------------
+    | The services page and homepage service overview are rendered from this
+    | single source so the three-part Uncomplicate-it structure stays exact.
+    */
+    'services' => [
+        [
+            'slug' => 'ai-search-chatgpt-business-profile',
+            'name' => 'AI Search & ChatGPT Business Profile',
+            'we_do' => 'GEO (Generative Engine Optimization), AEO (Answer Engine Optimization) & AI Business Profile Activations',
+            'explain' => 'We structure your online business information, website content, and verified business profiles (including preparing your required verification documents) so AI tools like ChatGPT, Google AI Overviews, and Perplexity understand exactly who you are and what you sell.',
+            'why' => "Customers aren't just scrolling through blue links anymore—they ask AI who to hire or buy from. If AI doesn't recognize or trust your business data, it recommends your competitors instead.",
+            'glyph' => 'search',
+        ],
+        [
+            'slug' => 'digital-website-health-checkups',
+            'name' => 'Digital & Website Health Checkups',
+            'we_do' => 'Comprehensive Digital Audits, Website Health Checks & Competitor Benchmarking',
+            'explain' => 'A practical, plain-English health check of your website, Google presence, and AI visibility—showing how you compare to competitors, what’s broken or slow, and what needs urgent attention first.',
+            'why' => "You can't fix leaks you can't see. Instead of wasting money guessing what to market next, you get a clear priority list of what is costing you enquiries right now.",
+            'glyph' => 'pulse',
+        ],
+        [
+            'slug' => 'domain-secure-hosting-turnkey-launch',
+            'name' => 'Domain, Secure Hosting & Turnkey Launch',
+            'we_do' => 'Domain Registration, SSL Security Protocols, Secure Hosting & End-to-End Infrastructure',
+            'explain' => 'We handle the entire technical setup from start to finish—registering your web address, locking down security certificates, hosting your site on fast servers, and connecting all your business tools into one fully functional system.',
+            'why' => 'Disconnected domains, expired security certificates, and slow hosting break trust and lose sales. Having one team manage everything from domain to live launch means nothing falls through the cracks.',
+            'glyph' => 'server',
+        ],
+        [
+            'slug' => 'website-design-care-public-relations',
+            'name' => 'Website Design, Care & Public Relations',
+            'we_do' => 'Conversion-Focused Website Design, Ongoing Maintenance & Digital Public Relations (PR)',
+            'explain' => "We design clean, modern websites that turn visitors into enquiries, keep them updated and secure every month, and build your brand's credibility across trusted online publications and channels.",
+            'why' => 'People judge your credibility within seconds of landing on your site. An outdated, clunky, or unmaintained website sends buyers straight to a competitor who looks more trustworthy.',
+            'glyph' => 'browser',
+        ],
+        [
+            'slug' => 'google-search-high-intent-content',
+            'name' => 'Google Search & High-Intent Content',
+            'we_do' => 'SEO (Search Engine Optimization), Google Visibility & Blogs for SEO | AEO | GEO',
+            'explain' => 'We write helpful, structured articles and optimize your website pages so both Google and AI search tools match your business to the exact questions your customers are typing in.',
+            'why' => 'Paid ads stop bringing leads the second you pause your budget. Strong search content works 24/7 to bring ready-to-buy customers straight to your door without paying for every single click.',
+            'glyph' => 'content',
+        ],
+        [
+            'slug' => 'custom-software-business-automation',
+            'name' => 'Custom Software & Business Automation',
+            'we_do' => 'Software Development, Business Automations, CRM, Inventory Management, Sales & Distribution Systems, Field Operations Apps & Retailer Ordering Platforms',
+            'explain' => 'We replace messy spreadsheets, manual follow-ups, and scattered admin with simple, tailored systems—connecting your customer leads (CRM), stock tracking, sales teams, field reps, and retailer ordering portals in one place.',
+            'why' => 'Marketing brings leads in, but manual admin slows growth down. Automating repetitive tasks saves hours every week, prevents costly human errors, and lets your business scale without hiring extra admin staff.',
+            'glyph' => 'code',
+        ],
+        [
+            'slug' => 'live-dashboards-integration-tech-support',
+            'name' => 'Live Dashboards, Integration & Ongoing Tech Support',
+            'we_do' => 'Business Intelligence (BI) Dashboards, Software Integration, Maintenance & Ongoing Technical Support',
+            'explain' => 'We connect your existing software tools so they talk to each other automatically, display your real sales and performance numbers on one simple screen, and stay on standby to maintain and fix issues whenever they pop up.',
+            'why' => "You shouldn't have to dig through five different spreadsheets to know if you're making money—or panic when a system goes down. You get clear numbers to make fast decisions and a dedicated tech partner who has your back.",
+            'glyph' => 'dashboard',
+        ],
+    ],
+
+    'team' => [
+        ['name' => 'Levi', 'role' => 'Creative Director (Management)'],
+        ['name' => 'Hazel', 'role' => 'Business Development'],
+        ['name' => 'Penniel', 'role' => 'Web & App Development'],
+        ['name' => 'Robin', 'role' => 'Brand Designer'],
+        ['name' => 'Sam', 'role' => 'Content Lead'],
+        ['name' => 'Nova', 'role' => 'Citation Researcher'],
+        ['name' => 'Zintle', 'role' => 'Accounts'],
+        ['name' => 'Tebogo', 'role' => 'FAQ Lead'],
+        ['name' => 'Thembi', 'role' => 'Course Administrator'],
+        ['name' => 'Zola & Casey', 'role' => 'Support'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Navigation defaults
+    |--------------------------------------------------------------------------
+    | Seeded into the navigation table. Anchor links resolve against the
+    | homepage; absolute paths are used for standalone pages.
+    */
+    'navigation' => [
+        'header' => [
+            ['Home', '#home'],
+            ['Services', '/services'],
+            ['About', '#about'],
+            ['Why Us', '#why-us'],
+            ['Team', '#team'],
+            ['Journal', '/journal'],
+            ['Contact', '#contact'],
+        ],
+        'footer_services' => [
+            ['AI Search & ChatGPT Business Profile', '/services#service-ai-search-chatgpt-business-profile'],
+            ['Digital & Website Health Checkups', '/services#service-digital-website-health-checkups'],
+            ['Domain, Secure Hosting & Turnkey Launch', '/services#service-domain-secure-hosting-turnkey-launch'],
+            ['Website Design, Care & Public Relations', '/services#service-website-design-care-public-relations'],
+            ['Google Search & High-Intent Content', '/services#service-google-search-high-intent-content'],
+            ['Custom Software & Business Automation', '/services#service-custom-software-business-automation'],
+            ['Live Dashboards, Integration & Ongoing Tech Support', '/services#service-live-dashboards-integration-tech-support'],
+        ],
+        'footer_company' => [
+            ['About Us', '#about'],
+            ['Why Us', '#why-us'],
+            ['Team', '#team'],
+            ['Journal', '/journal'],
+            ['Contact', '#contact'],
+            ['Privacy Policy', '/privacy-policy'],
+            ['Terms & Conditions', '/terms-and-conditions'],
+        ],
     ],
 
     'analytics' => [
@@ -242,6 +292,8 @@ We don\'t just bring ideas to the table. We bring the experience, technical capa
                 ['key' => 'site.email', 'label' => 'Contact email', 'type' => 'text'],
                 ['key' => 'site.phone', 'label' => 'Contact phone (display)', 'type' => 'text'],
                 ['key' => 'site.phone_link', 'label' => 'Contact phone (dial link)', 'type' => 'text'],
+                ['key' => 'site.website', 'label' => 'Website URL', 'type' => 'text'],
+                ['key' => 'site.website_label', 'label' => 'Website display text', 'type' => 'text'],
                 ['key' => 'site.location', 'label' => 'Location line', 'type' => 'text'],
                 ['key' => 'site.copyright', 'label' => 'Copyright line', 'type' => 'text'],
                 ['key' => 'site.logo', 'label' => 'Header logo', 'type' => 'image'],
@@ -267,36 +319,22 @@ We don\'t just bring ideas to the table. We bring the experience, technical capa
                 ['key' => 'home.hero_title', 'label' => 'Hero headline', 'type' => 'textarea'],
                 ['key' => 'home.hero_highlight', 'label' => 'Headline word to highlight', 'type' => 'text', 'help' => 'This word is shown in orange. Must match the headline exactly.'],
                 ['key' => 'home.hero_subtitle', 'label' => 'Hero paragraph', 'type' => 'textarea'],
+                ['key' => 'home.hero_brand_line', 'label' => 'Brand positioning line', 'type' => 'text'],
+                ['key' => 'home.hero_intro', 'label' => 'Supporting intro copy', 'type' => 'textarea'],
                 ['key' => 'home.hero_cta_label', 'label' => 'Primary button label', 'type' => 'text'],
                 ['key' => 'home.hero_cta_url', 'label' => 'Primary button link', 'type' => 'text'],
                 ['key' => 'home.hero_secondary_label', 'label' => 'Secondary link label', 'type' => 'text'],
                 ['key' => 'home.hero_secondary_url', 'label' => 'Secondary link URL', 'type' => 'text'],
-                ['key' => 'home.hero_footnote', 'label' => 'Hero footnote', 'type' => 'text'],
+                ['key' => 'home.about_eyebrow', 'label' => 'About eyebrow', 'type' => 'text'],
+                ['key' => 'home.about_title', 'label' => 'About heading', 'type' => 'text'],
+                ['key' => 'home.about_body', 'label' => 'About paragraphs', 'type' => 'textarea', 'help' => 'Separate paragraphs with a blank line.'],
                 ['key' => 'home.services_eyebrow', 'label' => 'Services eyebrow', 'type' => 'text'],
                 ['key' => 'home.services_title', 'label' => 'Services heading', 'type' => 'text'],
                 ['key' => 'home.services_highlight', 'label' => 'Services highlight', 'type' => 'text'],
-                ['key' => 'home.statement_eyebrow', 'label' => 'Statement eyebrow', 'type' => 'text'],
-                ['key' => 'home.statement_copy', 'label' => 'Statement copy', 'type' => 'textarea'],
-                ['key' => 'home.statement_highlight', 'label' => 'Statement highlighted tail', 'type' => 'text'],
-                ['key' => 'home.academy_eyebrow', 'label' => 'Academy eyebrow', 'type' => 'text'],
-                ['key' => 'home.academy_title', 'label' => 'Academy heading', 'type' => 'text'],
-                ['key' => 'home.academy_highlight', 'label' => 'Academy highlight', 'type' => 'text'],
-                ['key' => 'home.academy_lead', 'label' => 'Academy lead', 'type' => 'textarea'],
-                ['key' => 'home.academy_body', 'label' => 'Academy paragraph', 'type' => 'textarea'],
-                ['key' => 'home.academy_cta_label', 'label' => 'Academy link label', 'type' => 'text'],
-                ['key' => 'home.academy_cta_url', 'label' => 'Academy link URL', 'type' => 'text'],
-                ['key' => 'home.why_eyebrow', 'label' => 'Why WeDo eyebrow', 'type' => 'text'],
-                ['key' => 'home.why_title', 'label' => 'Why WeDo heading', 'type' => 'text'],
-                ['key' => 'home.why_highlight', 'label' => 'Why WeDo highlight', 'type' => 'text'],
-                ['key' => 'home.why_lead', 'label' => 'Why WeDo intro', 'type' => 'textarea'],
-                ['key' => 'home.results_eyebrow', 'label' => 'Results eyebrow', 'type' => 'text'],
-                ['key' => 'home.results_title', 'label' => 'Results heading', 'type' => 'text'],
-                ['key' => 'home.results_highlight', 'label' => 'Results highlight', 'type' => 'text'],
-                ['key' => 'home.results_lead', 'label' => 'Results paragraphs', 'type' => 'textarea', 'help' => 'Separate paragraphs with a blank line.'],
-                ['key' => 'home.results_stat', 'label' => 'Statistic', 'type' => 'text'],
-                ['key' => 'home.results_stat_label', 'label' => 'Statistic label', 'type' => 'text'],
-                ['key' => 'home.results_cta_label', 'label' => 'Results CTA label', 'type' => 'text'],
-                ['key' => 'home.results_cta_url', 'label' => 'Results CTA URL', 'type' => 'text'],
+                ['key' => 'home.why_eyebrow', 'label' => 'Why Us eyebrow', 'type' => 'text'],
+                ['key' => 'home.why_title', 'label' => 'Why Us heading', 'type' => 'text'],
+                ['key' => 'home.why_highlight', 'label' => 'Why Us highlight', 'type' => 'text'],
+                ['key' => 'home.why_lead', 'label' => 'Why Us intro', 'type' => 'textarea'],
                 ['key' => 'home.audit_eyebrow', 'label' => 'Audit eyebrow', 'type' => 'text'],
                 ['key' => 'home.audit_title', 'label' => 'Audit heading', 'type' => 'text'],
                 ['key' => 'home.audit_highlight', 'label' => 'Audit highlight', 'type' => 'text'],

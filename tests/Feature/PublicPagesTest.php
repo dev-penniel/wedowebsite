@@ -2,14 +2,47 @@
 
 use App\Models\Page;
 
-test('the homepage renders the brand, key sections and structured data', function () {
+test('the homepage renders the approved brand copy, sections and structured data', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('WeDo Collective')
-        ->assertSee('Performance marketing', false)
+        ->assertSee('Uncomplicate-it.')
+        ->assertSee('Step Up in the Digital Space')
+        ->assertSee('Let’s Uncomplicate your digital presence and needs. WeDo all the heavy tech stuff.')
+        ->assertSee('Explore Our Services')
+        ->assertSee('Plain English, Zero Jargon')
+        ->assertSee('Levi')
+        ->assertSee('Zola &amp; Casey', false)
         ->assertSee('id="audit"', false)
+        ->assertSee('id="team"', false)
         ->assertSee('application/ld+json', false)
         ->assertSee('Request a free AUDIT', false);
+});
+
+test('the services page lists all seven services in the uncomplicate layout', function () {
+    $response = $this->get('/services')
+        ->assertOk()
+        ->assertSee('Our Services')
+        ->assertSee('WeDo this')
+        ->assertSee('Let US Explain..')
+        ->assertSee('Why YOU need this...')
+        ->assertSee('application/ld+json', false);
+
+    foreach (config('wedo.services') as $service) {
+        $response
+            ->assertSee('id="service-'.$service['slug'].'"', false)
+            ->assertSee($service['name'])
+            ->assertSee($service['we_do'])
+            ->assertSee($service['explain'])
+            ->assertSee($service['why']);
+    }
+});
+
+test('the main navigation links to the services page', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('href="'.route('services').'"', false)
+        ->assertSee('Services');
 });
 
 test('the hosting page renders its interest form', function () {

@@ -13,7 +13,6 @@ class NavigationController extends Controller
     public const LOCATIONS = [
         'header' => 'Header',
         'footer_services' => 'Footer — Services',
-        'footer_academy' => 'Footer — Academy',
         'footer_company' => 'Footer — Company',
     ];
 

@@ -9,14 +9,17 @@
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
 
-    --color-ink: #11110f;
-    --color-paper: #f4f2ed;
-    --color-orange: #fb5c18;
-    --color-muted: #77766f;
-    --color-line: rgba(17, 17, 15, 0.14);
+    --color-ink: #1a355d;
+    --color-paper: #f4ebe1;
+    --color-orange: #ff6600;
+    --color-muted: #616b78;
+    --color-line: rgba(26, 53, 93, 0.14);
+    --color-navy: #1a355d;
+    --color-cream: #f4ebe1;
 }
 
 @import './site.css';
 @import './blog.css';
 @import './hosting.css';
 @import './admin.css';
+@import './brand.css';

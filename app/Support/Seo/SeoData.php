@@ -99,6 +99,41 @@ class SeoData
         return $seo;
     }
 
+    public static function forServices(): static
+    {
+        $services = config('wedo.services', []);
+
+        $seo = new static(
+            'Our Services '.setting('seo.title_suffix'),
+            setting('seo.default_description'),
+            route('services')
+        );
+        $seo->ogType = 'website';
+        $seo->schema = [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => 'Our Services',
+                'description' => $seo->description,
+                'url' => $seo->canonical,
+                'isPartOf' => ['@type' => 'WebSite', 'name' => setting('site.name'), 'url' => route('home')],
+                'hasPart' => collect($services)->map(fn (array $service) => [
+                    '@type' => 'Service',
+                    'name' => $service['name'],
+                    'description' => $service['explain'],
+                    'url' => route('services').'#service-'.$service['slug'],
+                    'provider' => ['@type' => 'Organization', 'name' => setting('site.name')],
+                ])->all(),
+            ],
+            $seo->breadcrumb([
+                ['name' => 'Home', 'url' => route('home')],
+                ['name' => 'Our Services', 'url' => route('services')],
+            ]),
+        ];
+
+        return $seo;
+    }
+
     public static function forPage(\App\Models\Page $page): static
     {
         $seo = new static(

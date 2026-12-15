@@ -51,7 +51,7 @@ class NavigationItem extends Model
 
     public static function flushCache(): void
     {
-        foreach (['header', 'footer_services', 'footer_academy', 'footer_company'] as $location) {
+        foreach (['header', 'footer_services', 'footer_company'] as $location) {
             Cache::forget('nav.'.$location);
         }
     }
