@@ -27,7 +27,7 @@ class AuditForm extends Component
 
     public string $competitors = '';
 
-    public string $growth_goal = '';
+    public array $growth_goals = [];
 
     public string $budget = '';
 
@@ -89,7 +89,8 @@ class AuditForm extends Component
             'email' => ['required', 'email', 'max:190'],
             'phone' => ['nullable', 'string', 'max:40'],
             'website' => ['required', 'string', 'max:255'],
-            'growth_goal' => ['required', 'string', 'max:120'],
+            'growth_goals' => ['required', 'array', 'min:1'],
+            'growth_goals.*' => ['required', 'string', 'max:120'],
             'budget' => ['required', 'string', 'max:120'],
             'social_links' => ['nullable', 'string', 'max:4000'],
             'competitors' => ['nullable', 'string', 'max:4000'],
@@ -118,7 +119,7 @@ class AuditForm extends Component
             'data' => [
                 'social_links' => $this->social_links,
                 'competitors' => $this->competitors,
-                'growth_goal' => $this->growth_goal,
+                'growth_goals' => $this->growth_goals,
                 'budget' => $this->budget,
                 'challenge' => $this->challenge,
             ],
@@ -130,7 +131,7 @@ class AuditForm extends Component
 
         $this->reset([
             'first_name', 'last_name', 'email', 'phone', 'website',
-            'social_links', 'competitors', 'growth_goal', 'budget', 'challenge',
+            'social_links', 'competitors', 'growth_goals', 'budget', 'challenge',
         ]);
 
         $this->step = 1;

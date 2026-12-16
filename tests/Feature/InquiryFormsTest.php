@@ -22,19 +22,41 @@ test('the audit form walks through three steps and stores an enquiry', function 
         ->set('competitors', 'competitor.com')
         ->call('next')
         ->assertSet('step', 3)
-        ->set('growth_goal', 'More qualified leads')
+        ->set('growth_goals', [
+            '01. AI Search & ChatGPT Business Profile',
+            '06. Custom Software & Business Automation',
+        ])
         ->set('budget', 'R25k - R50k')
         ->set('challenge', 'Our traffic does not convert.')
         ->call('submit')
         ->assertSet('submitted', true)
+        ->assertSet('growth_goals', [])
         ->assertHasNoErrors();
 
     $inquiry = Inquiry::sole();
 
     expect($inquiry->type)->toBe(Inquiry::TYPE_AUDIT)
         ->and($inquiry->email)->toBe('naledi@example.com')
-        ->and($inquiry->data['growth_goal'])->toBe('More qualified leads')
+        ->and($inquiry->data['growth_goals'])->toBe([
+            '01. AI Search & ChatGPT Business Profile',
+            '06. Custom Software & Business Automation',
+        ])
         ->and($inquiry->ip_hash)->not->toBeNull();
+});
+
+test('the audit form renders each service as a multiple-choice checkbox', function () {
+    Livewire::test(AuditForm::class)
+        ->set('first_name', 'Naledi')
+        ->set('last_name', 'Mokoena')
+        ->set('email', 'naledi@example.com')
+        ->set('website', 'example.com')
+        ->call('next')
+        ->call('next')
+        ->assertSet('step', 3)
+        ->assertSee('Select every service you need')
+        ->assertSeeHtml('type="checkbox"')
+        ->assertSeeHtml('wire:model="growth_goals"')
+        ->assertSee('Live Dashboards, Integration');
 });
 
 test('the audit form rejects missing required fields', function () {

@@ -17,7 +17,7 @@
         @if ($step === 1)
             <div>
                 <div class="mb-7">
-                    <h3 class="text-2xl font-semibold text-gray-900">Let's get to know you.</h3>
+                    <h3 class="text-2xl font-semibold text-gray-900">Request A Digital Audit Overview</h3>
                     <p class="mt-2 text-sm text-gray-500">Start with your contact details and business website.</p>
                 </div>
 
@@ -90,25 +90,33 @@
                 </div>
 
                 <div class="grid grid-cols-1 gap-5">
-                    <label class="field">
-                        <span>Primary Growth Goal <b>*</b></span>
-                        <select wire:model="growth_goal" required>
-                            <option value="" disabled>Select your primary growth goal</option>
+                    <div class="field service-field" role="group" aria-labelledby="audit-services-label">
+                        <span id="audit-services-label">Services <b>*</b></span>
+                        <small>Select every service you need — we can bundle them.</small>
+
+                        <div class="service-options">
                             @foreach ([
-                                'Increase brand awareness',
-                                'Generate more leads',
-                                'Increase sales and revenue',
-                                'Improve online presence',
-                                'Launch a new product or service',
-                                'Improve customer engagement',
-                                'Expand into new markets',
-                                'Other',
+                                '01. AI Search & ChatGPT Business Profile',
+                                '02. Digital & Website Health Checkups',
+                                '03. Domain, Secure Hosting & Turnkey Launch',
+                                '04. Website Design, Care & Public Relations',
+                                '05. Google Search & High-Intent Content',
+                                '06. Custom Software & Business Automation',
+                                '07. Live Dashboards, Integration & Ongoing Tech Support',
+                                '08. All Services',
                             ] as $goal)
-                                <option value="{{ $goal }}">{{ $goal }}</option>
+                                <label class="service-option" wire:key="service-{{ $loop->index }}">
+                                    <input type="checkbox" wire:model="growth_goals" value="{{ $goal }}" />
+                                    <span class="service-option__check" aria-hidden="true"></span>
+                                    <span class="service-option__label">{{ $goal }}</span>
+                                </label>
                             @endforeach
-                        </select>
-                        @error('growth_goal')<small class="text-red-600">{{ $message }}</small>@enderror
-                    </label>
+                        </div>
+
+                        @error('growth_goals')
+                            <small class="text-red-600">{{ $message }}</small>
+                        @enderror
+                    </div>
 
                     <label class="field">
                         <span>Monthly Marketing Budget <b>*</b></span>
