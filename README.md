@@ -81,7 +81,6 @@ The local seeder also generates 90 days of analytics demo data so the dashboard 
 | URL | Purpose |
 | --- | --- |
 | `/` | Homepage |
-| `/services` | Services overview (seven Uncomplicate-it service bands) |
 | `/hosting` | Hosting interest page |
 | `/journal` | Journal index |
 | `/journal/{slug}` | Article |
@@ -103,7 +102,7 @@ Sign in at `/admin/login`. The admin area includes:
 
 - Dashboard with content, enquiry and analytics summaries
 - Journal management: create, edit, publish, schedule, draft and delete articles
-- Categories, tags and CMS page bodies in Markdown, plus journal articles in a visual rich-text editor
+- Categories, tags and CMS pages with Markdown bodies
 - Featured images, alt text, Open Graph fields, canonical URLs, robots directives and schema types
 - Media library with uploads to the public disk
 - Enquiry inbox for growth audits, hosting interest and AI verification submissions
@@ -125,11 +124,11 @@ Authorization is enforced with the `admin` and `owner` middleware aliases plus p
 
 ## Content and SEO
 
-- CMS page bodies are stored as Markdown and rendered with HTML stripped for safety. Journal articles use sanitized rich HTML from the visual editor (Quill), while legacy Markdown articles are converted for editing and rendering.
+- Page and article bodies are stored as Markdown and rendered with HTML stripped for safety.
 - Articles support featured images, image alt text, excerpts, categories, tags, authors and reading time.
 - SEO fields include meta title/description, Open Graph title/description/image, canonical URL, robots directives and schema type.
 - Canonical URLs, JSON-LD (`Organization`, `WebSite`, `WebPage`, `BlogPosting`, breadcrumbs), Open Graph and Twitter cards are emitted from `app/Support/Seo/SeoData.php` and `resources/views/partials/seo.blade.php`.
-- The journal index, archives and article pages generate a table of contents from article headings.
+- The journal index, archives and article pages generate a table of contents from Markdown headings.
 - Search results are marked `noindex,follow`.
 - `sitemap.xml` includes published pages and live articles; draft, future-dated and `show_in_sitemap = false` entries are excluded.
 - `robots.txt` disallows `/admin` and points at the sitemap.
@@ -175,7 +174,7 @@ php artisan test
 The Pest suite covers:
 
 - Homepage, hosting page, CMS pages, legacy redirects and 404 behaviour
-- Journal visibility, search, categories, tags, authors, rich-text/Markdown/TOC rendering and view counts
+- Journal visibility, search, categories, tags, authors, Markdown/TOC rendering and view counts
 - Sitemap and robots output
 - Livewire inquiry forms, validation and honeypot behaviour
 - Admin authentication, roles, rate limiting and content/settings CRUD
@@ -227,7 +226,7 @@ Tests run against an in-memory SQLite database (see `phpunit.xml`).
    * * * * * cd /path/to/site && php artisan schedule:run >> /dev/null 2>&1
    ```
 
-8. After deployment, verify `/`, `/services`, `/hosting`, `/journal`, `/sitemap.xml`, `/robots.txt` and `/admin/login`.
+8. After deployment, verify `/`, `/hosting`, `/journal`, `/sitemap.xml`, `/robots.txt` and `/admin/login`.
 
 The application uses database-backed cache, sessions and queues in production. Run `php artisan migrate` on each deploy and clear cached settings only when configuration changes (`php artisan cache:clear`).
 
@@ -260,5 +259,3 @@ tests/Feature/             Pest coverage for the critical paths
 - Do not commit `.env`, credentials or production data.
 - Analytics demo data is local-only; production starts with an empty analytics dataset.
 - The `legacy/` directory is reference material and is not served by Laravel.
-- Header styles live in `resources/css/header.css`. Navigation uses "The Seasons" when it is installed or licensed and loaded via the `@font-face` block in that file; otherwise it falls back to Cormorant Garamond from Google Fonts. The header logo uses the `site.logo` mark, displayed 50px tall on desktop and 44px on mobile; the bundled SVG has its viewBox trimmed to the artwork so the mark fills that height instead of floating in transparent padding.
-- The homepage hero ecosystem is a self-contained SVG in `resources/views/partials/hero-ecosystem.blade.php`, styled by `resources/css/hero-ecosystem.css`. It is one connected scene rather than a card grid, uses only CSS/SVG animation (a 16-second chaos-to-growth loop with signal dots travelling from the hub), and falls back to the completed static scene under `prefers-reduced-motion`. `resources/js/app.js` ticks the "12" and "+148%" stats up from zero in step with that CSS loop; the markup already contains the final values, so the numbers stay correct without JS. The AI node is a generic shield badge labelled "ChatGPT Business — Verified workspace"; it deliberately carries no OpenAI or ChatGPT logo artwork.
