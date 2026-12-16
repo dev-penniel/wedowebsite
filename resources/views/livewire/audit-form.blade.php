@@ -166,20 +166,20 @@
         @endif
 
         <div class="mt-10 flex items-center justify-between gap-4 border-t border-gray-200 pt-6">
-            <button type="button" wire:click="previous" class="button button-light {{ $step > 1 ? '' : 'invisible' }}">
+            <x-button type="button" wire:click="previous" variant="ghost" class="{{ $step > 1 ? '' : 'invisible' }}">
                 ← Back
-            </button>
+            </x-button>
 
             @if ($step < $totalSteps)
-                <button type="button" wire:click="next" class="button button-dark">
-                    Continue <span>↗</span>
-                </button>
+                <x-button type="button" wire:click="next" variant="primary">
+                    Continue <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             @else
-                <button type="submit" class="button button-dark form-submit" wire:loading.attr="disabled" wire:target="submit">
+                <x-button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="submit">
                     <span wire:loading.remove wire:target="submit">Submit Enquiry</span>
                     <span wire:loading wire:target="submit">Submitting…</span>
-                    <span>↗</span>
-                </button>
+                    <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             @endif
         </div>
     </form>

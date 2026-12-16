@@ -1,0 +1,295 @@
+/* ==========================================================================
+   WEDO button system
+   --------------------------------------------------------------------------
+   Single source of truth for all buttons and button-like actions.
+
+   Variants:
+   .btn--primary    Solid WEDO blue, white text (main action)
+   .btn--secondary  Clean outlined button (secondary action)
+   .btn--ghost      Minimal text action (optional underline for inline links)
+
+   Modifiers:
+   .btn--accent     Use the WEDO orange fill for primary actions on dark
+                    surfaces where a blue button would lose contrast
+   .btn--dark       Inverted secondary/ghost treatment for dark surfaces
+   .btn--sm / --xs  Compact sizes
+   .btn--block      Full width
+   ========================================================================== */
+
+:root {
+    --radius-ui: 2px;
+    --btn-primary-bg: #1a355d;
+    --btn-primary-bg-hover: #0f2340;
+    --btn-primary-bg-active: #0a1a30;
+    --btn-primary-fg: #ffffff;
+    --btn-accent-bg: #ff6600;
+    --btn-accent-bg-hover: #ff7a1f;
+    --btn-accent-bg-active: #e55c00;
+    --btn-accent-fg: #1a355d;
+    --btn-secondary-border: rgba(26, 53, 93, 0.28);
+    --btn-secondary-fg: #1a355d;
+    --btn-secondary-bg: transparent;
+    --btn-secondary-bg-hover: #1a355d;
+    --btn-secondary-border-hover: #1a355d;
+    --btn-secondary-fg-hover: #ffffff;
+    --btn-ghost-fg: inherit;
+    --btn-ghost-fg-hover: #ff6600;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-ui);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.07em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    user-select: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 2px solid #ff6600;
+    outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[disabled],
+.btn[aria-disabled='true'],
+.btn.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.btn:hover .btn__icon {
+    transform: translate(2px, -2px);
+}
+
+.btn:hover .btn__icon--down {
+    transform: translateY(2px);
+}
+
+/* Sizes ---------------------------------------------------------------- */
+.btn--sm {
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+}
+
+.btn--xs {
+    gap: 7px;
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+
+.btn--block {
+    display: flex;
+    width: 100%;
+}
+
+.btn--icon {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    gap: 0;
+}
+
+/* Primary -------------------------------------------------------------- */
+.btn--primary {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+}
+
+.btn--primary:hover {
+    background: var(--btn-primary-bg-hover);
+    border-color: var(--btn-primary-bg-hover);
+    color: var(--btn-primary-fg);
+}
+
+.btn--primary:active {
+    background: var(--btn-primary-bg-active);
+    border-color: var(--btn-primary-bg-active);
+}
+
+/* Accent (orange fill for dark surfaces) ------------------------------- */
+.btn--accent {
+    background: var(--btn-accent-bg);
+    border-color: var(--btn-accent-bg);
+    color: var(--btn-accent-fg);
+}
+
+.btn--accent:hover {
+    background: var(--btn-accent-bg-hover);
+    border-color: var(--btn-accent-bg-hover);
+    color: var(--btn-accent-fg);
+}
+
+.btn--accent:active {
+    background: var(--btn-accent-bg-active);
+    border-color: var(--btn-accent-bg-active);
+}
+
+/* Secondary ------------------------------------------------------------ */
+.btn--secondary {
+    background: var(--btn-secondary-bg);
+    border-color: var(--btn-secondary-border);
+    color: var(--btn-secondary-fg);
+}
+
+.btn--secondary:hover {
+    background: var(--btn-secondary-bg-hover);
+    border-color: var(--btn-secondary-border-hover);
+    color: var(--btn-secondary-fg-hover);
+}
+
+.btn--secondary:active {
+    background: var(--btn-primary-bg-active);
+    border-color: var(--btn-primary-bg-active);
+    color: var(--btn-secondary-fg-hover);
+}
+
+.btn--secondary.btn--dark {
+    --btn-secondary-border: rgba(255, 255, 255, 0.28);
+    --btn-secondary-fg: #ffffff;
+    --btn-secondary-bg-hover: #ff6600;
+    --btn-secondary-border-hover: #ff6600;
+    --btn-secondary-fg-hover: #1a355d;
+}
+
+.btn--secondary.btn--dark:hover {
+    color: var(--btn-secondary-fg-hover);
+}
+
+.btn--secondary.is-active,
+.btn--secondary[aria-current='page'] {
+    background: var(--btn-secondary-bg-hover);
+    border-color: var(--btn-secondary-border-hover);
+    color: var(--btn-secondary-fg-hover);
+}
+
+.btn--secondary.btn--dark.is-active,
+.btn--secondary.btn--dark[aria-current='page'] {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #1a355d;
+}
+
+/* Ghost / text --------------------------------------------------------- */
+.btn--ghost {
+    gap: 12px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-ui);
+    background: transparent;
+    color: var(--btn-ghost-fg);
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+.btn--ghost:hover {
+    color: var(--btn-ghost-fg-hover);
+    transform: none;
+}
+
+.btn--ghost:active {
+    color: var(--btn-accent-bg-active);
+}
+
+.btn--ghost.btn--underline {
+    gap: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid currentColor;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    transition:
+        gap 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn--ghost.btn--underline:hover {
+    gap: 24px;
+    border-color: var(--btn-ghost-fg-hover);
+}
+
+.btn--ghost.btn--dark {
+    --btn-ghost-fg: inherit;
+}
+
+/* Contextual icon button (pop-up close) -------------------------------- */
+.popup-close {
+    background: #ffffff;
+    border-color: rgba(26, 53, 93, 0.16);
+    color: #1a355d;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.popup-close:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #ffffff;
+}
+
+.popup-close:active {
+    background: var(--btn-accent-bg-active);
+    border-color: var(--btn-accent-bg-active);
+    color: #ffffff;
+}
+
+/* Motion preferences --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn__icon {
+        transition-duration: 0.001ms !important;
+    }
+}

@@ -32,16 +32,18 @@
         <div
             x-show="$wire.open"
             x-transition:enter="transition ease-out duration-300"
-            class="popup-dialog relative mx-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)]"
+            class="popup-dialog relative mx-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-hidden bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)]"
         >
-            <button
+            <x-button
                 type="button"
+                variant="secondary"
+                size="icon"
+                class="popup-close absolute right-2 top-2 z-40 sm:right-4 sm:top-4"
                 x-on:click="dismiss()"
                 aria-label="Close popup"
-                class="popup-close absolute right-2 top-2 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-2xl leading-none text-ink shadow-lg transition hover:bg-orange hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 sm:right-4 sm:top-4"
             >
                 &times;
-            </button>
+            </x-button>
 
             <div class="popup-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 <div class="grid min-w-0 md:grid-cols-2">
@@ -108,10 +110,10 @@
                                 <p class="break-words text-xs {{ $success ? 'text-green-700' : 'text-red-600' }}" role="status">{{ $message }}</p>
                             @endif
 
-                            <button type="submit" class="button button-orange w-full" wire:loading.attr="disabled" wire:target="submit">
+                            <x-button type="submit" variant="primary" block wire:loading.attr="disabled" wire:target="submit">
                                 <span wire:loading.remove wire:target="submit">{{ setting('popup.cta') }}</span>
                                 <span wire:loading wire:target="submit">Submitting…</span>
-                            </button>
+                            </x-button>
                         </form>
 
                         <p class="mt-4 break-words text-center text-[11px] text-gray-400">{{ setting('popup.privacy') }}</p>

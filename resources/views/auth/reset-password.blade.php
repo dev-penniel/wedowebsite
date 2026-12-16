@@ -29,7 +29,9 @@
                     <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="auth-input" />
                 </div>
 
-                <button type="submit" class="button button-dark w-full justify-center">Reset password <span>↗</span></button>
+                <x-button type="submit" variant="primary" block>
+                    Reset password <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </form>
         </div>
     </div>

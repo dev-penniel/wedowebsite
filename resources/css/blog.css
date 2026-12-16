@@ -77,46 +77,12 @@
   margin-top: 40px;
 }
 
-.filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  background: transparent;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.filter-chip:hover,
-.filter-chip.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
-.filter-chip-dark {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.75);
-  background: transparent;
-}
-
-.filter-chip-dark:hover,
-.filter-chip-dark.is-active {
-  background: #fff;
-  border-color: #fff;
-  color: var(--ink);
-}
-
 .journal-search {
   display: flex;
   align-items: center;
   gap: 10px;
   border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-ui);
   padding: 0 6px 0 16px;
   min-height: 46px;
   background: rgba(255, 255, 255, 0.04);
@@ -134,14 +100,17 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
-.journal-search button {
+.journal-search .journal-search__submit {
   display: grid;
   place-items: center;
   width: 38px;
   height: 34px;
-  background: var(--orange);
-  color: var(--ink);
+  min-height: 34px;
+  padding: 0;
+  gap: 0;
+  flex: none;
   font-size: 14px;
+  line-height: 1;
 }
 
 .featured-post {
@@ -366,6 +335,7 @@
   height: 40px;
   padding: 0 13px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
   font-size: 12px;
   font-weight: 600;
 }
@@ -492,7 +462,7 @@
   gap: 9px;
 }
 
-.article-toc a {
+.article-toc ol a {
   display: block;
   font-size: 12px;
   line-height: 1.5;
@@ -500,7 +470,7 @@
   transition: color 0.2s;
 }
 
-.article-toc a:hover {
+.article-toc ol a:hover {
   color: var(--orange);
 }
 
@@ -695,6 +665,7 @@
   align-items: center;
   padding: 6px 12px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -838,6 +809,7 @@
   background: #171715;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-ui);
   padding: 22px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
@@ -873,14 +845,17 @@
   color: var(--orange);
 }
 
-.footer-cookie-btn {
+.footer-bottom .footer-cookie-btn {
   color: inherit;
   font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
   text-align: left;
   transition: color 0.2s;
 }
 
-.footer-cookie-btn:hover {
+.footer-bottom .footer-cookie-btn:hover {
   color: var(--orange);
 }
 

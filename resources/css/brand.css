@@ -42,50 +42,16 @@ body {
     overscroll-behavior: contain;
 }
 
-.mobile-menu nav > a:not(.button) {
+.mobile-menu nav > a:not(.btn) {
     font-weight: 600;
     color: rgba(255, 255, 255, 0.82);
 }
 
-.mobile-menu nav > a:not(.button):hover {
+.mobile-menu nav > a:not(.btn):hover {
     color: var(--orange);
-}
-
-/* Buttons ---------------------------------------------------------- */
-.button {
-    gap: 20px;
-    border-radius: 2px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-}
-
-.button-orange {
-    background: var(--orange);
-    color: var(--navy);
-}
-
-.button-orange:hover {
-    background: #ff7a1f;
-}
-
-.button-dark {
-    background: var(--navy);
-    color: #fff;
-}
-
-.button-dark:hover {
-    background: #122846;
 }
 
 .text-orange {
-    color: var(--orange);
-}
-
-.text-link {
-    color: inherit;
-}
-
-.text-link:hover {
     color: var(--orange);
 }
 
@@ -438,7 +404,7 @@ body {
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 50%;
+    border-radius: var(--radius-ui);
     font-size: 11px;
 }
 
@@ -949,6 +915,7 @@ body.popup-open {
 
 .popup-dialog {
     max-width: min(100%, 48rem);
+    border-radius: var(--radius-ui);
 }
 
 .popup-scroll {
@@ -1075,10 +1042,6 @@ body.popup-open {
 }
 
 @media (max-width: 340px) {
-    .popup-dialog {
-        border-radius: 12px;
-    }
-
     .popup-scroll .p-4 {
         padding: 12px;
     }

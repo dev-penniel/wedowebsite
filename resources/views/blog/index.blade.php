@@ -18,18 +18,18 @@
 
             <div class="journal-toolbar">
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('blog.index') }}" class="filter-chip filter-chip-dark {{ ! $activeCategory && ! $activeTag && ! $activeAuthor && ! $search ? 'is-active' : '' }}">All</a>
+                    <x-button href="{{ route('blog.index') }}" variant="secondary" dark size="xs" class="{{ ! $activeCategory && ! $activeTag && ! $activeAuthor && ! $search ? 'is-active' : '' }}">All</x-button>
                     @foreach ($categories as $category)
-                        <a href="{{ route('blog.category', $category->slug) }}" class="filter-chip filter-chip-dark {{ $activeCategory?->is($category) ? 'is-active' : '' }}">
+                        <x-button href="{{ route('blog.category', $category->slug) }}" variant="secondary" dark size="xs" class="{{ $activeCategory?->is($category) ? 'is-active' : '' }}">
                             {{ $category->name }}
-                        </a>
+                        </x-button>
                     @endforeach
                 </div>
 
                 <form action="{{ route('blog.index') }}" method="get" class="journal-search" role="search">
                     <label class="sr-only" for="journal-search">Search the journal</label>
                     <input id="journal-search" type="search" name="q" value="{{ $search }}" placeholder="Search the journal" />
-                    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                    <x-button type="submit" variant="primary" accent size="sm" class="journal-search__submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></x-button>
                 </form>
             </div>
         </div>

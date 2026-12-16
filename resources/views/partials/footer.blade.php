@@ -37,9 +37,9 @@
                 <h2 class="mt-5 font-display text-3xl font-semibold tracking-tight md:text-4xl">
                     {{ setting('footer.cta_heading') }}
                 </h2>
-                <a href="{{ setting('footer.cta_url') }}" class="button button-orange mt-7" data-track="cta_click" data-track-label="footer-contact">
-                    {{ setting('footer.cta_label') }} <span aria-hidden="true">↗</span>
-                </a>
+                <x-button href="{{ setting('footer.cta_url') }}" variant="primary" accent class="mt-7" data-track="cta_click" data-track-label="footer-contact">
+                    {{ setting('footer.cta_label') }} <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </div>
         </div>
 
@@ -78,9 +78,9 @@
             <div class="flex flex-wrap gap-x-7 gap-y-3">
                 <a href="{{ route('page.show', 'privacy-policy') }}">Privacy Policy</a>
                 <a href="{{ route('page.show', 'terms-and-conditions') }}">Terms &amp; Conditions</a>
-                <button type="button" class="footer-cookie-btn" @click="$dispatch('open-cookie-banner')">Cookie Settings</button>
+                <x-button type="button" variant="ghost" class="footer-cookie-btn" x-on:click="$dispatch('open-cookie-banner')">Cookie Settings</x-button>
             </div>
-            <a href="{{ route('home') }}#home" class="back-top">BACK TO TOP ↑</a>
+            <x-button href="{{ route('home') }}#home" variant="ghost" dark class="back-top">BACK TO TOP ↑</x-button>
         </div>
     </div>
 </footer>

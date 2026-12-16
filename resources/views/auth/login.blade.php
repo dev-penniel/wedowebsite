@@ -39,7 +39,9 @@
                     Remember me on this device
                 </label>
 
-                <button type="submit" class="button button-dark w-full justify-center">Sign in <span>↗</span></button>
+                <x-button type="submit" variant="primary" block>
+                    Sign in <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </form>
         </div>
     </div>

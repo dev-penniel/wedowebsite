@@ -35,12 +35,12 @@
                 </p>
 
                 <div class="mt-10 flex flex-wrap items-center gap-5">
-                    <a href="{{ url(setting('home.hero_cta_url')) }}" class="button button-orange" data-track="cta_click" data-track-label="hero-services">
-                        {{ setting('home.hero_cta_label') }} <span aria-hidden="true">↗</span>
-                    </a>
-                    <a href="{{ setting('home.hero_secondary_url') }}" class="text-link">
-                        {{ setting('home.hero_secondary_label') }} <span aria-hidden="true">↓</span>
-                    </a>
+                    <x-button href="{{ url(setting('home.hero_cta_url')) }}" variant="primary" data-track="cta_click" data-track-label="hero-services">
+                        {{ setting('home.hero_cta_label') }} <span class="btn__icon" aria-hidden="true">↗</span>
+                    </x-button>
+                    <x-button href="{{ setting('home.hero_secondary_url') }}" variant="ghost" underline>
+                        {{ setting('home.hero_secondary_label') }} <span class="btn__icon btn__icon--down" aria-hidden="true">↓</span>
+                    </x-button>
                 </div>
             </div>
 
@@ -75,9 +75,9 @@
                     </p>
                 @endforeach
 
-                <a href="{{ route('services') }}" class="text-link mt-9 inline-flex">
-                    Explore Our Services <span aria-hidden="true">↗</span>
-                </a>
+                <x-button href="{{ route('services') }}" variant="ghost" underline class="mt-9">
+                    Explore Our Services <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </div>
         </div>
     </section>
@@ -94,9 +94,9 @@
                     </h2>
                 </div>
                 <div class="hidden md:block">
-                    <a href="{{ route('services') }}" class="text-link text-white">
-                        Explore Our Services <span aria-hidden="true">↗</span>
-                    </a>
+                    <x-button href="{{ route('services') }}" variant="ghost" underline>
+                        Explore Our Services <span class="btn__icon" aria-hidden="true">↗</span>
+                    </x-button>
                 </div>
             </div>
 
@@ -115,9 +115,9 @@
             </div>
 
             <div class="mt-12 flex flex-wrap items-center gap-6" data-reveal>
-                <a href="{{ route('services') }}" class="button button-orange">
-                    Explore Our Services <span aria-hidden="true">↗</span>
-                </a>
+                <x-button href="{{ route('services') }}" variant="primary" accent>
+                    Explore Our Services <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </div>
         </div>
     </section>
@@ -192,7 +192,7 @@
                         <div class="eyebrow"><span class="eyebrow-dot"></span> FROM THE JOURNAL</div>
                         <h2 class="section-title mt-4">Latest insights</h2>
                     </div>
-                    <a href="{{ route('blog.index') }}" class="text-link">Read the journal <span aria-hidden="true">↗</span></a>
+                    <x-button href="{{ route('blog.index') }}" variant="ghost" underline>Read the journal <span class="btn__icon" aria-hidden="true">↗</span></x-button>
                 </div>
                 <div class="mt-8 grid gap-5 md:grid-cols-3">
                     @foreach ($insights as $post)

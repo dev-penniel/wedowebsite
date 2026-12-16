@@ -29,12 +29,12 @@
         </div>
         <div class="flex flex-col gap-3">
             <div class="cookie-actions">
-                <button type="button" class="button button-orange" @click="choose('granted')">
+                <x-button type="button" variant="primary" accent x-on:click="choose('granted')">
                     {{ setting('cookies.accept') }}
-                </button>
-                <button type="button" class="button button-light" style="background:#2a2a27;color:#fff" @click="choose('denied')">
+                </x-button>
+                <x-button type="button" variant="secondary" dark x-on:click="choose('denied')">
                     {{ setting('cookies.decline') }}
-                </button>
+                </x-button>
             </div>
             <a href="{{ url(setting('cookies.policy_url', '/cookie-policy')) }}" class="cookie-link md:text-right">Read our cookie policy</a>
         </div>

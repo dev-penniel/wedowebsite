@@ -107,7 +107,7 @@ select.a-input {
   gap: 8px;
   min-height: 38px;
   padding: 0 16px;
-  border-radius: 6px;
+  border-radius: var(--radius-ui);
   font-size: 12px;
   font-weight: 700;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -120,7 +120,7 @@ select.a-input {
 }
 
 .a-btn-primary:hover {
-  background: #2c2b27;
+  background: #0f2340;
 }
 
 .a-btn-orange {
@@ -163,7 +163,7 @@ select.a-input {
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border-radius: 99px;
+  border-radius: var(--radius-ui);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.02em;

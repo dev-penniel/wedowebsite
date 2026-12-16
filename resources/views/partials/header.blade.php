@@ -50,10 +50,10 @@
                 @endif
 
                 @if ($whatsappLink)
-                    <a class="header-whatsapp" href="{{ $whatsappLink }}" target="_blank" rel="noopener noreferrer">
+                    <x-button href="{{ $whatsappLink }}" variant="secondary" dark size="xs" class="header-whatsapp" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         <span>WhatsApp</span>
-                    </a>
+                    </x-button>
                 @endif
             </div>
 
@@ -87,22 +87,24 @@
             </nav>
 
             <div class="header-actions">
-                <a href="{{ route('home') }}#audit" class="header-cta" data-track="cta_click" data-track-label="header-audit">
-                    Request Audit <span aria-hidden="true">↗</span>
-                </a>
+                <x-button href="{{ route('home') }}#audit" variant="secondary" dark size="sm" class="header-cta" data-track="cta_click" data-track-label="header-audit">
+                    Request Audit <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
 
-                <button
+                <x-button
                     class="menu-toggle"
-                    @click="menuOpen = !menuOpen"
-                    :aria-expanded="menuOpen.toString()"
+                    variant="secondary"
+                    dark
+                    size="icon"
+                    x-on:click="menuOpen = !menuOpen"
+                    x-bind:aria-expanded="menuOpen.toString()"
                     aria-controls="mobile-menu"
                     aria-label="Toggle navigation"
-                    type="button"
                 >
                     <span :class="{ 'rotate-45 translate-y-[6px]': menuOpen }"></span>
                     <span :class="{ 'opacity-0': menuOpen }"></span>
                     <span :class="{ '-rotate-45 -translate-y-[6px]': menuOpen }"></span>
-                </button>
+                </x-button>
             </div>
         </div>
     </div>
@@ -131,9 +133,9 @@
                 @endforeach
             </div>
 
-            <a href="{{ route('home') }}#audit" class="header-cta header-cta--mobile" @click="menuOpen = false">
-                Request Audit <span aria-hidden="true">↗</span>
-            </a>
+            <x-button href="{{ route('home') }}#audit" variant="primary" class="header-mobile-cta" x-on:click="menuOpen = false">
+                Request a Free Audit <span class="btn__icon btn__icon--down" aria-hidden="true">↓</span>
+            </x-button>
 
             <div class="mobile-nav__contact">
                 @if ($phone)

@@ -82,7 +82,9 @@
                     <div class="journal-sidebar-block">
                         <div class="journal-sidebar-title">Ready to grow?</div>
                         <p class="mt-3 text-xs leading-6 text-muted">Get a free growth audit from the team behind the journal.</p>
-                        <a href="{{ route('home') }}#audit" class="button button-orange mt-4 w-full justify-center">Request audit <span>↗</span></a>
+                        <x-button href="{{ route('home') }}#audit" variant="primary" block class="mt-4">
+                            Request audit <span class="btn__icon" aria-hidden="true">↗</span>
+                        </x-button>
                     </div>
 
                     @if ($categories->isNotEmpty())
@@ -108,7 +110,9 @@
                             <div class="eyebrow"><span class="eyebrow-dot"></span> KEEP READING</div>
                             <h2 class="section-title mt-4">Related insights</h2>
                         </div>
-                        <a href="{{ route('blog.index') }}" class="text-link">All articles <span>↗</span></a>
+                        <x-button href="{{ route('blog.index') }}" variant="ghost" underline>
+                            All articles <span class="btn__icon" aria-hidden="true">↗</span>
+                        </x-button>
                     </div>
                     <div class="journal-grid mt-10">
                         @foreach ($related as $item)

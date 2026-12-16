@@ -33,12 +33,12 @@
                     {{ setting('home.hero_brand_line') }}
                 </p>
                 <div class="mt-10 flex flex-wrap items-center gap-5">
-                    <a href="{{ route('home') }}#audit" class="button button-orange">
-                        Request a free AUDIT <span aria-hidden="true">↗</span>
-                    </a>
-                    <a href="#service-index" class="text-link text-white">
-                        Browse services <span aria-hidden="true">↓</span>
-                    </a>
+                    <x-button href="{{ route('home') }}#audit" variant="primary" accent>
+                        Request a free AUDIT <span class="btn__icon" aria-hidden="true">↗</span>
+                    </x-button>
+                    <x-button href="#service-index" variant="ghost" dark underline>
+                        Browse services <span class="btn__icon btn__icon--down" aria-hidden="true">↓</span>
+                    </x-button>
                 </div>
             </div>
 
@@ -112,9 +112,9 @@
                 <h2 class="section-title mt-6">Step Up in the Digital Space</h2>
             </div>
             <div class="flex flex-wrap gap-5">
-                <a href="{{ route('home') }}#audit" class="button button-orange">
-                    Request a free AUDIT <span aria-hidden="true">↗</span>
-                </a>
+                <x-button href="{{ route('home') }}#audit" variant="primary">
+                    Request a free AUDIT <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </div>
         </div>
     </section>

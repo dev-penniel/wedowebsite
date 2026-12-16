@@ -24,7 +24,9 @@
                     @error('email')<p class="auth-error">{{ $message }}</p>@enderror
                 </div>
 
-                <button type="submit" class="button button-dark w-full justify-center">Email reset link <span>↗</span></button>
+                <x-button type="submit" variant="primary" block>
+                    Email reset link <span class="btn__icon" aria-hidden="true">↗</span>
+                </x-button>
             </form>
         </div>
     </div>

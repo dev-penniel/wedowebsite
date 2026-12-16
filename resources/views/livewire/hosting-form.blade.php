@@ -40,11 +40,11 @@
             </div>
         </div>
 
-        <button type="submit" class="button button-orange hosting-submit" wire:loading.attr="disabled" wire:target="submit">
+        <x-button type="submit" variant="primary" block class="hosting-submit" wire:loading.attr="disabled" wire:target="submit">
             <span wire:loading.remove wire:target="submit">{{ setting('hosting.form_cta') }}</span>
             <span wire:loading wire:target="submit">Submitting…</span>
-            <span aria-hidden="true">↗</span>
-        </button>
+            <span class="btn__icon" aria-hidden="true">↗</span>
+        </x-button>
         <p class="hosting-privacy">{{ setting('hosting.privacy') }}</p>
 
         @if ($feedback)
