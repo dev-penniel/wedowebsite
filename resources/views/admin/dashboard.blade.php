@@ -153,6 +153,60 @@
             </div>
         </div>
     </div>
+
+    @if (auth()->user()->isAdministrator())
+        <div class="mt-5 grid gap-5 xl:grid-cols-[1fr_1fr]">
+            <div class="admin-card p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-base font-semibold">Promotions &amp; Offers</h2>
+                        <p class="text-[11px] text-muted">Public offers and their automatic status.</p>
+                    </div>
+                    <a href="{{ route('admin.offers.create') }}" class="a-btn a-btn-primary a-btn-sm"><i class="fa-solid fa-plus"></i> New offer</a>
+                </div>
+                <div class="mt-5 grid grid-cols-2 gap-3 border-t border-black/5 pt-5 text-center">
+                    <a href="{{ route('admin.offers.index', ['status' => 'active']) }}" class="block border border-black/10 p-4">
+                        <div class="font-display text-2xl font-semibold">{{ $counts['offers_live'] }}</div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Live offers</div>
+                    </a>
+                    <a href="{{ route('admin.offers.index') }}" class="block border border-black/10 p-4">
+                        <div class="font-display text-2xl font-semibold">{{ $counts['offers_total'] }}</div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Total offers</div>
+                    </a>
+                </div>
+                <p class="mt-4 text-[11px] text-muted">Offers automatically move between Scheduled, Active and Expired from their start and expiry dates.</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="flex items-center justify-between border-b border-black/5 px-5 py-4">
+                    <h2 class="font-display text-base font-semibold">Recent offer enquiries</h2>
+                    <a href="{{ route('admin.offer-enquiries.index') }}" class="text-[11px] font-semibold text-orange">View all ({{ $counts['offer_enquiries_new'] }} new)</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="a-table">
+                        <thead>
+                            <tr><th>Contact</th><th>Offer</th><th>Status</th><th>Received</th></tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($recentOfferEnquiries as $enquiry)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('admin.offer-enquiries.show', $enquiry) }}" class="font-semibold hover:text-orange">{{ $enquiry->name() }}</a>
+                                        <div class="text-[11px] text-muted">{{ $enquiry->email }}</div>
+                                    </td>
+                                    <td class="text-muted">{{ \Illuminate\Support\Str::limit($enquiry->offer?->title ?? 'Unavailable', 34) }}</td>
+                                    <td><span class="a-badge {{ $enquiry->statusClasses() }}">{{ $enquiry->statusLabel() }}</span></td>
+                                    <td class="whitespace-nowrap text-muted">{{ $enquiry->created_at?->diffForHumans() }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="4" class="py-8 text-center text-muted">No offer enquiries yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @push('scripts')

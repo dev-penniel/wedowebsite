@@ -56,6 +56,14 @@
                 <a href="{{ route('admin.media.index') }}" class="admin-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">
                     <i class="fa-solid fa-images"></i> Media
                 </a>
+                @if (auth()->user()->isAdministrator())
+                    <a href="{{ route('admin.offers.index') }}" class="admin-nav-link {{ request()->routeIs('admin.offers.*') ? 'is-active' : '' }}">
+                        <i class="fa-solid fa-bullhorn"></i> Promotions &amp; Offers
+                    </a>
+                    <a href="{{ route('admin.offer-categories.index') }}" class="admin-nav-link {{ request()->routeIs('admin.offer-categories.*') ? 'is-active' : '' }}">
+                        <i class="fa-solid fa-layer-group"></i> Offer categories
+                    </a>
+                @endif
 
                 <div class="admin-nav-section">Leads</div>
                 <a href="{{ route('admin.inquiries.index') }}" class="admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'is-active' : '' }}">
@@ -65,6 +73,16 @@
                         <span class="ml-auto rounded-full bg-orange px-2 py-0.5 text-[10px] font-bold text-ink">{{ $unread }}</span>
                     @endif
                 </a>
+
+                @if (auth()->user()->isAdministrator())
+                    <a href="{{ route('admin.offer-enquiries.index') }}" class="admin-nav-link {{ request()->routeIs('admin.offer-enquiries.*') ? 'is-active' : '' }}">
+                        <i class="fa-solid fa-bullhorn"></i> Offer enquiries
+                        @php($offerUnread = \App\Models\OfferEnquiry::query()->new()->count())
+                        @if ($offerUnread)
+                            <span class="ml-auto rounded-full bg-orange px-2 py-0.5 text-[10px] font-bold text-ink">{{ $offerUnread }}</span>
+                        @endif
+                    </a>
+                @endif
 
                 @if (auth()->user()->isAdministrator())
                     <div class="admin-nav-section">Site</div>

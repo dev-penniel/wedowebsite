@@ -88,6 +88,26 @@
   box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
 }
 
+.a-input.w-40 {
+  width: 10rem;
+}
+
+.a-input.w-44 {
+  width: 11rem;
+}
+
+.a-input.w-52 {
+  width: 13rem;
+}
+
+.a-input.w-56 {
+  width: 14rem;
+}
+
+.a-input.w-64 {
+  width: 16rem;
+}
+
 .a-input::placeholder {
   color: #a5a39c;
 }

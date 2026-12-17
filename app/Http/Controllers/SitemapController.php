@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Offer;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Tag;
@@ -20,6 +21,22 @@ class SitemapController extends Controller
             $urls[] = $this->entry(route('services'), now(), '0.9', 'monthly');
             $urls[] = $this->entry(route('hosting'), Page::where('slug', 'hosting')->value('updated_at') ?? now(), '0.6', 'monthly');
             $urls[] = $this->entry(route('blog.index'), Post::visible()->max('updated_at') ?? now(), '0.9', 'daily');
+            $urls[] = $this->entry(route('offers.index'), Offer::query()->visible()->max('updated_at') ?? now(), '0.8', 'daily');
+
+            Offer::query()
+                ->visible()
+                ->orderByDesc('published_at')
+                ->get()
+                ->each(function (Offer $offer) use (&$urls) {
+                    $urls[] = $this->entry(
+                        $offer->url(),
+                        $offer->updated_at,
+                        '0.7',
+                        'weekly',
+                        $offer->bannerImageUrl() ?? $offer->featuredImageUrl(),
+                        $offer->title
+                    );
+                });
 
             Page::query()
                 ->published()

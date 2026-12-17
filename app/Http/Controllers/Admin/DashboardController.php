@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\Media;
+use App\Models\Offer;
+use App\Models\OfferEnquiry;
 use App\Models\Page;
 use App\Models\Post;
 use App\Support\Analytics\AnalyticsReport;
@@ -31,10 +33,15 @@ class DashboardController extends Controller
             'counts' => [
                 'inquiries_new' => Inquiry::new()->count(),
                 'inquiries_total' => Inquiry::count(),
+                'offers_total' => Offer::count(),
+                'offers_live' => Offer::query()->visible()->count(),
+                'offer_enquiries_new' => OfferEnquiry::query()->new()->count(),
+                'offer_enquiries_total' => OfferEnquiry::count(),
                 'pages' => Page::count(),
                 'media' => Media::count(),
             ],
             'recentInquiries' => Inquiry::query()->latest()->limit(6)->get(),
+            'recentOfferEnquiries' => OfferEnquiry::query()->with('offer')->latest()->limit(5)->get(),
             'recentPosts' => Post::query()->with(['author', 'category'])->latest('updated_at')->limit(5)->get(),
             'report' => $report,
         ]);

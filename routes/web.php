@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
+use App\Http\Controllers\Admin\OfferCategoryController as AdminOfferCategoryController;
+use App\Http\Controllers\Admin\OfferController as AdminOfferController;
+use App\Http\Controllers\Admin\OfferEnquiryController as AdminOfferEnquiryController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\RedirectController as AdminRedirectController;
@@ -18,6 +21,7 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Blog\BlogController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HostingController;
+use App\Http\Controllers\Offers\OfferController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\ServicesController;
@@ -44,6 +48,10 @@ Route::get('/journal/category/{category}', [BlogController::class, 'category'])-
 Route::get('/journal/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
 Route::get('/journal/author/{author}', [BlogController::class, 'author'])->name('blog.author');
 Route::get('/journal/{post}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/offers', [OfferController::class, 'index'])->name('offers.index');
+Route::get('/offers/{offer}', [OfferController::class, 'show'])->name('offers.show');
+Route::redirect('/promotions', '/offers', 301);
 
 /*
 |--------------------------------------------------------------------------
@@ -101,6 +109,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::delete('inquiries/{inquiry}', [AdminInquiryController::class, 'destroy'])->name('inquiries.destroy');
 
     Route::middleware('owner')->group(function () {
+        Route::post('offers/{offer}/toggle', [AdminOfferController::class, 'toggle'])->name('offers.toggle');
+        Route::resource('offers', AdminOfferController::class)->except(['show']);
+        Route::resource('offer-categories', AdminOfferCategoryController::class)
+            ->parameters(['offer-categories' => 'offerCategory'])
+            ->except(['show']);
+
+        Route::get('offer-enquiries', [AdminOfferEnquiryController::class, 'index'])->name('offer-enquiries.index');
+        Route::get('offer-enquiries/{offerEnquiry}', [AdminOfferEnquiryController::class, 'show'])->name('offer-enquiries.show');
+        Route::put('offer-enquiries/{offerEnquiry}', [AdminOfferEnquiryController::class, 'update'])->name('offer-enquiries.update');
+        Route::delete('offer-enquiries/{offerEnquiry}', [AdminOfferEnquiryController::class, 'destroy'])->name('offer-enquiries.destroy');
+
         Route::get('settings/{group}', [AdminSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings/{group}', [AdminSettingsController::class, 'update'])->name('settings.update');
 

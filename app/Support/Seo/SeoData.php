@@ -218,6 +218,76 @@ class SeoData
         return $seo;
     }
 
+    public static function forOffersIndex(?string $search = null): static
+    {
+        $heading = setting('offers.title', 'Promotions & Offers');
+        $description = setting('offers.description', setting('seo.default_description'));
+        $title = filled($search)
+            ? 'Search: '.$search.' '.setting('seo.title_suffix')
+            : $heading.' '.setting('seo.title_suffix');
+
+        $seo = new static($title, $description, route('offers.index'));
+        $seo->ogType = 'website';
+        $seo->schema = [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $heading,
+                'description' => $description,
+                'url' => route('offers.index'),
+                'isPartOf' => ['@type' => 'WebSite', 'name' => setting('site.name'), 'url' => route('home')],
+            ],
+            $seo->breadcrumb([
+                ['name' => 'Home', 'url' => route('home')],
+                ['name' => $heading, 'url' => route('offers.index')],
+            ]),
+        ];
+
+        return $seo;
+    }
+
+    public static function forOffer(\App\Models\Offer $offer): static
+    {
+        $seo = new static(
+            $offer->meta_title ?: $offer->title.' '.setting('seo.title_suffix'),
+            $offer->meta_description ?: $offer->excerptText(),
+            $offer->url()
+        );
+
+        $seo->ogTitle = $offer->meta_title ?: $offer->title;
+        $seo->ogDescription = $offer->meta_description ?: $offer->excerptText();
+        $seo->ogImage = $offer->ogImageUrl();
+        $seo->ogType = 'website';
+        $seo->imageAlt = $offer->banner_image_alt ?: $offer->featured_image_alt ?: $offer->title;
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Offer',
+            'name' => $offer->title,
+            'description' => $seo->description,
+            'url' => $offer->url(),
+            'image' => array_values(array_filter([$offer->bannerImageUrl(), $offer->featuredImageUrl()])),
+            'validFrom' => $offer->starts_at?->toIso8601String(),
+            'validThrough' => $offer->expires_at?->toIso8601String(),
+            'seller' => [
+                '@type' => 'Organization',
+                'name' => setting('site.name'),
+                'url' => route('home'),
+            ],
+        ];
+
+        $seo->schema = [
+            array_filter($schema, fn ($value) => $value !== null && $value !== []),
+            $seo->breadcrumb([
+                ['name' => 'Home', 'url' => route('home')],
+                ['name' => setting('offers.title', 'Promotions & Offers'), 'url' => route('offers.index')],
+                ['name' => $offer->title, 'url' => $offer->url()],
+            ]),
+        ];
+
+        return $seo;
+    }
+
     public static function forArchive(string $title, ?string $description, ?string $canonical = null): static
     {
         $seo = new static($title, $description, $canonical ?: url()->current());

@@ -126,6 +126,12 @@ We combine clean, standout design with practical marketing, AI search visibility
         'blog.description' => 'Performance marketing strategy, search visibility, analytics and growth engineering from the WeDo Collective team.',
         'blog.per_page' => '9',
 
+        // Promotions & Offers
+        'offers.eyebrow' => 'THE WEDO OFFERS BOARD',
+        'offers.title' => 'Promotions & Offers',
+        'offers.description' => 'Current promotions, seasonal packages and exclusive offers from the WeDo Collective team. Explore what is available and enquire directly about the offer that fits your business.',
+        'offers.per_page' => '9',
+
         // SEO
         'seo.title_suffix' => '— WeDo Collective',
         'seo.default_title' => 'WeDo Collective — Step Up in the Digital Space',
@@ -245,6 +251,7 @@ We combine clean, standout design with practical marketing, AI search visibility
             ['About', '#about'],
             ['Why Us', '#why-us'],
             ['Team', '#team'],
+            ['Offers', '/offers'],
             ['Journal', '/journal'],
             ['Contact', '#contact'],
         ],
@@ -390,6 +397,16 @@ We combine clean, standout design with practical marketing, AI search visibility
                 ['key' => 'blog.title', 'label' => 'Blog index heading', 'type' => 'text'],
                 ['key' => 'blog.description', 'label' => 'Blog index description', 'type' => 'textarea'],
                 ['key' => 'blog.per_page', 'label' => 'Posts per page', 'type' => 'number'],
+            ],
+        ],
+        'offers' => [
+            'label' => 'Offers page',
+            'description' => 'Heading, intro copy and pagination for the public Promotions & Offers page.',
+            'fields' => [
+                ['key' => 'offers.eyebrow', 'label' => 'Eyebrow', 'type' => 'text'],
+                ['key' => 'offers.title', 'label' => 'Page heading', 'type' => 'text'],
+                ['key' => 'offers.description', 'label' => 'Intro copy', 'type' => 'textarea'],
+                ['key' => 'offers.per_page', 'label' => 'Offers per page', 'type' => 'number'],
             ],
         ],
         'cookies' => [
