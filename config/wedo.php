@@ -247,12 +247,14 @@ We combine clean, standout design with practical marketing, AI search visibility
     'navigation' => [
         'header' => [
             ['Home', '#home'],
+            ['Web Hosting', 'https://hosting.wedocollective.co.ls'],
             ['Services', '/services'],
+            ['Academy', 'https://wix.app/mobile.apps/EZIBG1h?ref=2_cl'],
             ['About', '#about'],
             ['Why Us', '#why-us'],
             ['Team', '#team'],
             ['Offers', '/offers'],
-            ['Journal', '/journal'],
+            ['Articles', '/articles'],
             ['Contact', '#contact'],
         ],
         'footer_services' => [
@@ -268,7 +270,7 @@ We combine clean, standout design with practical marketing, AI search visibility
             ['About Us', '#about'],
             ['Why Us', '#why-us'],
             ['Team', '#team'],
-            ['Journal', '/journal'],
+            ['Articles', '/articles'],
             ['Contact', '#contact'],
             ['Privacy Policy', '/privacy-policy'],
             ['Terms & Conditions', '/terms-and-conditions'],

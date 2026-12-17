@@ -43,11 +43,11 @@ Route::post('/analytics/collect', [AnalyticsController::class, 'collect'])
     ->middleware('throttle:analytics')
     ->name('analytics.collect');
 
-Route::get('/journal', [BlogController::class, 'index'])->name('blog.index');
-Route::get('/journal/category/{category}', [BlogController::class, 'category'])->name('blog.category');
-Route::get('/journal/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
-Route::get('/journal/author/{author}', [BlogController::class, 'author'])->name('blog.author');
-Route::get('/journal/{post}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/articles', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/articles/category/{category}', [BlogController::class, 'category'])->name('blog.category');
+Route::get('/articles/tag/{tag}', [BlogController::class, 'tag'])->name('blog.tag');
+Route::get('/articles/author/{author}', [BlogController::class, 'author'])->name('blog.author');
+Route::get('/articles/{post}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/offers', [OfferController::class, 'index'])->name('offers.index');
 Route::get('/offers/{offer}', [OfferController::class, 'show'])->name('offers.show');
