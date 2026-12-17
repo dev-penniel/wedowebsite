@@ -38,11 +38,6 @@
     </section>
 
     @php($bannerUrl = $offer->bannerImageUrl() ?? $offer->featuredImageUrl())
-    @if ($bannerUrl)
-        <figure class="offer-banner">
-            <img src="{{ $bannerUrl }}" alt="{{ $offer->banner_image_alt ?: $offer->featured_image_alt ?: $offer->title }}" width="1120" height="560" />
-        </figure>
-    @endif
 
     <section class="section-pad offers-detail-section">
         <div class="mx-auto max-w-[1280px] px-5 md:px-10 xl:px-16">

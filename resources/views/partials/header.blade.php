@@ -72,7 +72,7 @@
     <div class="header-main">
         <div class="header-shell header-main__inner">
             <a href="{{ route('home') }}" class="brand-lockup" aria-label="{{ setting('site.name') }} home">
-                <img src="{{ media_url(setting('site.logo')) }}" alt="{{ setting('site.name') }}"  width="160" height="auto" />
+                <img src="{{ media_url(setting('site.logo')) }}" alt="{{ setting('site.name') }}"  width="140" class="p-4" height="auto" />
             </a>
 
             <nav class="header-nav" aria-label="Main navigation">

@@ -242,7 +242,7 @@
                 <circle cx="618" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
                 <circle cx="624" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
                 <circle cx="630" cy="224" r="1.8" fill="#1a355d" opacity="0.18" />
-                <text x="486" y="260" class="eco-counter" font-size="24" font-weight="700" fill="#1a355d" data-count-to="12">12</text>
+                <text x="486" y="260" class="eco-counter" font-size="24" font-weight="700" fill="#1a355d" data-count-to="100">100</text>
                 <text x="516" y="252" font-size="6" fill="#616b78">active builds</text>
                 <text x="516" y="261" font-size="6" fill="#ff6600">+3 this quarter</text>
                 <g fill="#1a355d" opacity="0.13">
