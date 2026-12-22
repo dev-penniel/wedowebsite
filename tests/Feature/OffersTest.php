@@ -482,7 +482,7 @@ test('header navigation and sitemap include offers', function () {
     $urls = $header->pluck('url')->all();
 
     expect($urls)->toContain('/offers')
-        ->and(array_search('/offers', $urls, true))->toBeLessThan(array_search('/journal', $urls, true));
+        ->and(array_search('/offers', $urls, true))->toBeLessThan(array_search('/articles', $urls, true));
 
     $live = Offer::factory()->create([
         'title' => 'Sitemap Live Offer',
@@ -501,4 +501,241 @@ test('header navigation and sitemap include offers', function () {
         ->assertOk()
         ->assertSee($live->url(), false)
         ->assertDontSee('/offers/'.$draft->slug, false);
+});
+
+test('administrators can manage independent promotional banner uploads, replacements and removals', function () {
+    Storage::fake('public');
+    Mail::fake();
+
+    $admin = adminUser();
+    $this->actingAs($admin);
+
+    $this->post(route('admin.offers.store'), [
+        'title' => 'Promo Banner Offer',
+        'body' => '<p>Promo banner offer content.</p>',
+        'is_published' => '1',
+        'starts_at' => now()->subDay()->format('Y-m-d\TH:i'),
+        'expires_at' => now()->addWeek()->format('Y-m-d\TH:i'),
+        'featured_upload' => UploadedFile::fake()->image('cover.jpg', 1200, 800),
+        'promo_banner_enabled' => '1',
+        'promo_banner_desktop_upload' => UploadedFile::fake()->image('promo-desktop.png', 728, 90),
+        'promo_banner_desktop_alt' => 'Desktop promo alt',
+        'promo_banner_mobile_upload' => UploadedFile::fake()->image('promo-mobile.png', 300, 250),
+        'promo_banner_mobile_alt' => 'Mobile promo alt',
+    ])->assertRedirect();
+
+    $offer = Offer::sole();
+
+    expect($offer->promo_banner_enabled)->toBeTrue()
+        ->and($offer->promo_banner_desktop)->not->toBeNull()
+        ->and($offer->promo_banner_mobile)->not->toBeNull()
+        ->and($offer->promo_banner_desktop_alt)->toBe('Desktop promo alt')
+        ->and($offer->promo_banner_mobile_alt)->toBe('Mobile promo alt')
+        ->and($offer->featured_image)->not->toBeNull()
+        ->and(Media::count())->toBe(3);
+
+    $originalDesktop = $offer->promo_banner_desktop;
+    $originalMobile = $offer->promo_banner_mobile;
+    $originalCover = $offer->featured_image;
+
+    Storage::disk('public')->assertExists($originalDesktop);
+    Storage::disk('public')->assertExists($originalMobile);
+
+    $this->get(route('admin.offers.edit', $offer))
+        ->assertOk()
+        ->assertSee('Promotional Banner')
+        ->assertSee('Display on Promotional Banner')
+        ->assertSee('Desktop banner')
+        ->assertSee('Mobile banner')
+        ->assertSee('Remove desktop banner')
+        ->assertSee('Remove mobile banner');
+
+    // Replace only the desktop banner; mobile and cover remain untouched.
+    $this->put(route('admin.offers.update', $offer), [
+        'title' => 'Promo Banner Offer',
+        'body' => '<p>Promo banner offer content.</p>',
+        'is_published' => '1',
+        'promo_banner_enabled' => '1',
+        'featured_image' => $originalCover,
+        'promo_banner_mobile' => $originalMobile,
+        'promo_banner_desktop_alt' => 'Updated desktop alt',
+        'promo_banner_mobile_alt' => 'Mobile promo alt',
+        'promo_banner_desktop_upload' => UploadedFile::fake()->image('promo-desktop-new.png', 728, 90),
+    ])->assertRedirect();
+
+    $offer->refresh();
+
+    expect($offer->promo_banner_desktop)->not->toBe($originalDesktop)
+        ->and($offer->promo_banner_mobile)->toBe($originalMobile)
+        ->and($offer->featured_image)->toBe($originalCover)
+        ->and($offer->promo_banner_desktop_alt)->toBe('Updated desktop alt');
+
+    // Remove only the mobile banner; desktop stays intact.
+    $this->put(route('admin.offers.update', $offer), [
+        'title' => 'Promo Banner Offer',
+        'body' => '<p>Promo banner offer content.</p>',
+        'is_published' => '1',
+        'promo_banner_enabled' => '1',
+        'featured_image' => $originalCover,
+        'promo_banner_desktop' => $offer->promo_banner_desktop,
+        'promo_banner_desktop_alt' => 'Updated desktop alt',
+        'remove_promo_banner_mobile' => '1',
+    ])->assertRedirect();
+
+    $offer->refresh();
+
+    expect($offer->promo_banner_mobile)->toBeNull()
+        ->and($offer->promo_banner_desktop)->not->toBeNull()
+        ->and($offer->featured_image)->toBe($originalCover);
+
+    // Non-image promotional uploads are rejected.
+    $this->put(route('admin.offers.update', $offer), [
+        'title' => 'Promo Banner Offer',
+        'body' => '<p>Promo banner offer content.</p>',
+        'promo_banner_desktop_upload' => UploadedFile::fake()->create('promo.pdf', 10, 'application/pdf'),
+    ])->assertSessionHasErrors(['promo_banner_desktop_upload']);
+});
+
+test('blog posts show only eligible promotional banners with responsive images, links and alt text', function () {
+    $post = \App\Models\Post::factory()->create([
+        'title' => 'Promo Banner Article',
+        'body' => "## Article content\n\nUnique article body paragraph for banner placement.",
+    ]);
+
+    $eligible = Offer::factory()->create([
+        'title' => 'Eligible Promo Offer',
+        'is_published' => true,
+        'starts_at' => now()->subDay(),
+        'expires_at' => now()->addDay(),
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/promo-desktop.png',
+        'promo_banner_desktop_alt' => 'Desktop promo graphic alt',
+        'promo_banner_mobile' => 'images/promo-mobile.png',
+        'promo_banner_mobile_alt' => 'Mobile promo graphic alt',
+    ]);
+
+    $fallbackAlt = Offer::factory()->create([
+        'title' => 'Fallback Alt Offer',
+        'is_published' => true,
+        'starts_at' => now()->subDay(),
+        'expires_at' => now()->addDay(),
+        'promo_banner_enabled' => true,
+        'promo_banner_mobile' => 'images/promo-mobile-2.png',
+        'promo_banner_mobile_alt' => null,
+    ]);
+
+    // Ineligible offers: disabled, missing image, draft, unpublished, scheduled, expired.
+    Offer::factory()->create([
+        'title' => 'Disabled Banner Offer',
+        'promo_banner_enabled' => false,
+        'promo_banner_desktop' => 'images/disabled.png',
+        'promo_banner_mobile' => 'images/disabled-mobile.png',
+    ]);
+    Offer::factory()->create([
+        'title' => 'No Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => null,
+        'promo_banner_mobile' => null,
+    ]);
+    Offer::factory()->draft()->create([
+        'title' => 'Draft Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/draft.png',
+    ]);
+    Offer::factory()->unpublished()->create([
+        'title' => 'Unpublished Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/unpublished.png',
+    ]);
+    Offer::factory()->scheduled()->create([
+        'title' => 'Scheduled Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/scheduled.png',
+    ]);
+    Offer::factory()->expired()->create([
+        'title' => 'Expired Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/expired.png',
+    ]);
+
+    $response = $this->get($post->url());
+
+    $response->assertOk()
+        ->assertSee('data-promo-banner', false)
+        ->assertSee('Eligible Promo Offer')
+        ->assertSee('Fallback Alt Offer')
+        ->assertSee('href="'.$eligible->url().'"', false)
+        ->assertSee('title="Eligible Promo Offer"', false)
+        ->assertSee('media="(min-width: 768px)"', false)
+        ->assertSee('srcset="'.media_url('images/promo-desktop.png').'"', false)
+        ->assertSee('src="'.media_url('images/promo-mobile.png').'"', false)
+        ->assertSee('data-desktop-alt="Desktop promo graphic alt"', false)
+        ->assertSee('data-mobile-alt="Mobile promo graphic alt"', false)
+        ->assertSee('alt="Fallback Alt Offer"', false)
+        ->assertSee('src="'.media_url('images/promo-mobile-2.png').'"', false)
+        ->assertSee('data-promo-banner', false)
+        ->assertSee('class="promo-banner ', false)
+        ->assertSee('aria-label="View offer: Fallback Alt Offer"', false)
+        ->assertDontSee('Disabled Banner Offer')
+        ->assertDontSee('No Banner Offer')
+        ->assertDontSee('Draft Banner Offer')
+        ->assertDontSee('Unpublished Banner Offer')
+        ->assertDontSee('Scheduled Banner Offer')
+        ->assertDontSee('Expired Banner Offer');
+
+    // Banner appears directly below the article body and above the article footer.
+    $html = $response->getContent();
+    $bodyPosition = strpos($html, 'Unique article body paragraph for banner placement.');
+    $bannerPosition = strpos($html, 'data-promo-banner');
+    $footerPosition = strpos($html, 'article-footer');
+
+    expect($bodyPosition)->not->toBeFalse()
+        ->and($bannerPosition)->not->toBeFalse()
+        ->and($bodyPosition)->toBeLessThan($bannerPosition);
+
+    if ($footerPosition !== false) {
+        expect($bannerPosition)->toBeLessThan($footerPosition);
+    }
+
+    // Only one offer is active at a time and only the first slide is keyboard-tabbable.
+    expect(substr_count($html, 'promo-banner__slide is-active'))->toBe(1);
+});
+
+test('single promotional banner is static and the banner container is hidden when no offers qualify', function () {
+    $post = \App\Models\Post::factory()->create([
+        'title' => 'Single Banner Article',
+        'body' => "## Content\n\nArticle body text.",
+    ]);
+
+    $this->get($post->url())
+        ->assertOk()
+        ->assertDontSee('data-promo-banner', false)
+        ->assertDontSee('promo-banner-block', false);
+
+    Offer::factory()->draft()->create([
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/draft-promo.png',
+    ]);
+
+    $this->get($post->url())
+        ->assertOk()
+        ->assertDontSee('data-promo-banner', false);
+
+    $solo = Offer::factory()->create([
+        'title' => 'Solo Banner Offer',
+        'promo_banner_enabled' => true,
+        'promo_banner_desktop' => 'images/solo-promo.png',
+        'promo_banner_desktop_alt' => 'Solo promo alt',
+    ]);
+
+    $this->get($post->url())
+        ->assertOk()
+        ->assertSee('data-promo-banner', false)
+        ->assertSee('promo-banner is-static', false)
+        ->assertSee('src="'.media_url('images/solo-promo.png').'"', false)
+        ->assertSee('alt="Solo promo alt"', false)
+        ->assertSee('title="Solo Banner Offer"', false)
+        ->assertSee('href="'.$solo->url().'"', false)
+        ->assertSee('width="728"', false)
+        ->assertSee('height="90"', false);
 });

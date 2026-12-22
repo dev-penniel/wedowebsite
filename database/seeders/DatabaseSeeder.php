@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             PageSeeder::class,
             BlogSeeder::class,
+            QaSeeder::class,
             NavigationSeeder::class,
             RedirectSeeder::class,
         ]);

@@ -63,6 +63,12 @@
                     <a href="{{ route('admin.offer-categories.index') }}" class="admin-nav-link {{ request()->routeIs('admin.offer-categories.*') ? 'is-active' : '' }}">
                         <i class="fa-solid fa-layer-group"></i> Offer categories
                     </a>
+                    <a href="{{ route('admin.questions.index') }}" class="admin-nav-link {{ request()->routeIs('admin.questions.*') ? 'is-active' : '' }}">
+                        <i class="fa-regular fa-circle-question"></i> Questions &amp; Answers
+                    </a>
+                    <a href="{{ route('admin.qa-categories.index') }}" class="admin-nav-link {{ request()->routeIs('admin.qa-categories.*') ? 'is-active' : '' }}">
+                        <i class="fa-solid fa-folder-tree"></i> Q&amp;A categories
+                    </a>
                 @endif
 
                 <div class="admin-nav-section">Leads</div>

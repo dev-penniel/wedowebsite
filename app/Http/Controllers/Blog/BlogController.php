@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Blog;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Offer;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
@@ -147,6 +148,11 @@ class BlogController extends Controller
             'bodyHtml' => $html,
             'toc' => $toc,
             'related' => $post->relatedPosts(3),
+            'promoBanners' => Offer::query()
+                ->promoBannerEligible()
+                ->orderByDesc('published_at')
+                ->orderBy('id')
+                ->get(),
             'categories' => Category::query()->active()->orderBy('name')->get(),
             'tags' => Tag::query()->orderBy('name')->get(),
         ]);

@@ -132,6 +132,12 @@ We combine clean, standout design with practical marketing, AI search visibility
         'offers.description' => 'Current promotions, seasonal packages and exclusive offers from the WeDo Collective team. Explore what is available and enquire directly about the offer that fits your business.',
         'offers.per_page' => '9',
 
+        // Questions & Answers
+        'qa.eyebrow' => 'CLEAR ANSWERS, NO JARGON',
+        'qa.title' => 'Questions & Answers',
+        'qa.description' => 'Straightforward answers to the questions business owners ask most about websites, hosting, AI search visibility, content and digital growth. Search by topic or browse by category.',
+        'qa.per_page' => '20',
+
         // SEO
         'seo.title_suffix' => '— WeDo Collective',
         'seo.default_title' => 'WeDo Collective — Step Up in the Digital Space',
@@ -271,6 +277,7 @@ We combine clean, standout design with practical marketing, AI search visibility
             ['Why Us', '#why-us'],
             ['Team', '#team'],
             ['Articles', '/articles'],
+            ['Q&A', '/questions'],
             ['Contact', '#contact'],
             ['Privacy Policy', '/privacy-policy'],
             ['Terms & Conditions', '/terms-and-conditions'],
@@ -409,6 +416,16 @@ We combine clean, standout design with practical marketing, AI search visibility
                 ['key' => 'offers.title', 'label' => 'Page heading', 'type' => 'text'],
                 ['key' => 'offers.description', 'label' => 'Intro copy', 'type' => 'textarea'],
                 ['key' => 'offers.per_page', 'label' => 'Offers per page', 'type' => 'number'],
+            ],
+        ],
+        'qa' => [
+            'label' => 'Q&A page',
+            'description' => 'Heading, intro copy and pagination for the public Questions & Answers page.',
+            'fields' => [
+                ['key' => 'qa.eyebrow', 'label' => 'Eyebrow', 'type' => 'text'],
+                ['key' => 'qa.title', 'label' => 'Page heading', 'type' => 'text'],
+                ['key' => 'qa.description', 'label' => 'Intro copy', 'type' => 'textarea'],
+                ['key' => 'qa.per_page', 'label' => 'Questions per page', 'type' => 'number'],
             ],
         ],
         'cookies' => [

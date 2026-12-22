@@ -130,9 +130,18 @@ class OfferController extends Controller
             'banner_image_alt' => ['nullable', 'string', 'max:190'],
             'supporting_image' => ['nullable', 'string', 'max:2048'],
             'supporting_image_alt' => ['nullable', 'string', 'max:190'],
+            'promo_banner_enabled' => ['boolean'],
+            'promo_banner_desktop' => ['nullable', 'string', 'max:2048'],
+            'promo_banner_desktop_alt' => ['nullable', 'string', 'max:190'],
+            'promo_banner_mobile' => ['nullable', 'string', 'max:2048'],
+            'promo_banner_mobile_alt' => ['nullable', 'string', 'max:190'],
             'featured_upload' => ['nullable', 'image', 'max:5120'],
             'banner_upload' => ['nullable', 'image', 'max:5120'],
             'supporting_upload' => ['nullable', 'image', 'max:5120'],
+            'promo_banner_desktop_upload' => ['nullable', 'image', 'max:5120'],
+            'promo_banner_mobile_upload' => ['nullable', 'image', 'max:5120'],
+            'remove_promo_banner_desktop' => ['nullable', 'boolean'],
+            'remove_promo_banner_mobile' => ['nullable', 'boolean'],
             'meta_title' => ['nullable', 'string', 'max:190'],
             'meta_description' => ['nullable', 'string', 'max:300'],
         ];
@@ -143,7 +152,15 @@ class OfferController extends Controller
 
         $data = $request->validate($rules);
 
-        unset($data['featured_upload'], $data['banner_upload'], $data['supporting_upload']);
+        unset(
+            $data['featured_upload'],
+            $data['banner_upload'],
+            $data['supporting_upload'],
+            $data['promo_banner_desktop_upload'],
+            $data['promo_banner_mobile_upload'],
+            $data['remove_promo_banner_desktop'],
+            $data['remove_promo_banner_mobile'],
+        );
 
         $data['body'] = PostContent::forStorage($data['body']);
 
@@ -159,6 +176,9 @@ class OfferController extends Controller
 
         $data['slug'] = Offer::uniqueSlug(($data['slug'] ?? null) ?: ($offer?->slug ?: $data['title']), $offer?->id);
         $data['is_published'] = $request->boolean('is_published');
+        $data['promo_banner_enabled'] = $request->has('promo_banner_enabled')
+            ? $request->boolean('promo_banner_enabled')
+            : (bool) ($offer?->promo_banner_enabled ?? false);
 
         if ($data['is_published']) {
             $data['published_at'] = $offer?->published_at ?? now();
@@ -170,13 +190,32 @@ class OfferController extends Controller
         $data['banner_image'] = $this->image($request, 'banner_upload', $media, $data['banner_image'] ?? $offer?->banner_image);
         $data['supporting_image'] = $this->image($request, 'supporting_upload', $media, $data['supporting_image'] ?? $offer?->supporting_image);
 
+        $data['promo_banner_desktop'] = $this->image(
+            $request,
+            'promo_banner_desktop_upload',
+            $media,
+            $data['promo_banner_desktop'] ?? $offer?->promo_banner_desktop,
+            $request->boolean('remove_promo_banner_desktop')
+        );
+        $data['promo_banner_mobile'] = $this->image(
+            $request,
+            'promo_banner_mobile_upload',
+            $media,
+            $data['promo_banner_mobile'] ?? $offer?->promo_banner_mobile,
+            $request->boolean('remove_promo_banner_mobile')
+        );
+
         return $data;
     }
 
-    protected function image(Request $request, string $field, MediaService $media, ?string $current): ?string
+    protected function image(Request $request, string $field, MediaService $media, ?string $current, bool $remove = false): ?string
     {
         if ($request->hasFile($field)) {
             return $media->store($request->file($field), $request->user()->id)->path;
+        }
+
+        if ($remove) {
+            return null;
         }
 
         return filled($current) ? $current : null;

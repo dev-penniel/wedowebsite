@@ -57,17 +57,17 @@ function initReadingProgress() {
     window.addEventListener('resize', update);
 }
 
-/* Load the rich text editor only on admin post forms, keeping the public
-   bundle free of editor code and styles. */
+/* Load the shared rich text editor only on admin content forms, keeping
+   the public bundle free of editor code and styles. */
 function initPostEditor() {
-    const root = document.querySelector('[data-post-editor]');
+    const roots = [...document.querySelectorAll('[data-post-editor]')];
 
-    if (!root) {
+    if (!roots.length) {
         return;
     }
 
     import('./post-editor')
-        .then(({ initPostEditor: start }) => start(root))
+        .then(({ initPostEditor: start }) => roots.forEach((root) => start(root)))
         .catch((error) => console.error('Post editor failed to load', error));
 }
 
@@ -149,11 +149,120 @@ function initEcoCounters() {
     observer.observe(root, { attributes: true, attributeFilter: ['class'] });
 }
 
+/* Rotating promotional banner beneath blog content. Shows one offer at a
+   time, pauses on hover/focus and keeps the first offer static when alone. */
+function initPromoBanner() {
+    const banners = [...document.querySelectorAll('[data-promo-banner]')];
+
+    if (!banners.length) {
+        return;
+    }
+
+    const desktopMedia = window.matchMedia('(min-width: 768px)');
+
+    const syncAlt = (banner) => {
+        banner.querySelectorAll('[data-promo-picture]').forEach((picture) => {
+            const img = picture.querySelector('img');
+
+            if (!img) {
+                return;
+            }
+
+            const nextAlt = desktopMedia.matches
+                ? picture.dataset.desktopAlt
+                : picture.dataset.mobileAlt;
+
+            if (nextAlt && img.alt !== nextAlt) {
+                img.alt = nextAlt;
+            }
+        });
+    };
+
+    const onMediaChange = () => banners.forEach(syncAlt);
+
+    banners.forEach(syncAlt);
+
+    if (typeof desktopMedia.addEventListener === 'function') {
+        desktopMedia.addEventListener('change', onMediaChange);
+    } else if (typeof desktopMedia.addListener === 'function') {
+        desktopMedia.addListener(onMediaChange);
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    banners.forEach((banner) => {
+        const slides = [...banner.querySelectorAll('[data-promo-slide]')];
+
+        if (slides.length < 2) {
+            banner.classList.add('is-static');
+
+            return;
+        }
+
+        const interval = Math.max(2000, Number(banner.dataset.interval) || 6000);
+        let index = 0;
+        let timer = null;
+
+        const show = (nextIndex) => {
+            index = (nextIndex + slides.length) % slides.length;
+
+            slides.forEach((slide, slideIndex) => {
+                const active = slideIndex === index;
+
+                slide.classList.toggle('is-active', active);
+
+                if (active) {
+                    slide.removeAttribute('aria-hidden');
+                    slide.removeAttribute('tabindex');
+                } else {
+                    slide.setAttribute('aria-hidden', 'true');
+                    slide.setAttribute('tabindex', '-1');
+                }
+            });
+        };
+
+        const stop = () => {
+            if (timer !== null) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        };
+
+        const start = () => {
+            if (timer !== null || reducedMotion || document.hidden) {
+                return;
+            }
+
+            timer = window.setInterval(() => show(index + 1), interval);
+        };
+
+        banner.addEventListener('mouseenter', stop);
+        banner.addEventListener('mouseleave', start);
+        banner.addEventListener('focusin', stop);
+        banner.addEventListener('focusout', (event) => {
+            if (!banner.contains(event.relatedTarget)) {
+                start();
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stop();
+            } else {
+                start();
+            }
+        });
+
+        start();
+    });
+}
+
 function boot() {
     initReveal();
     initEcoCounters();
     initReadingProgress();
     initPostEditor();
+    initPromoBanner();
     initAnalytics();
 }
 

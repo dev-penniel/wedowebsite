@@ -21,7 +21,7 @@ test('the homepage renders the approved brand copy, sections and structured data
         ->assertSee('A connected WEDO digital ecosystem', false)
         ->assertSee('ChatGPT Business')
         ->assertSee('Verified workspace')
-        ->assertSee('data-count-to="12"', false)
+        ->assertSee('data-count-to="91"', false)
         ->assertSee('data-count-to="148"', false)
         ->assertDontSee('hero-method', false)
         ->assertSee('Request a free AUDIT', false);

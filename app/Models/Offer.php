@@ -45,6 +45,11 @@ class Offer extends Model
         'banner_image_alt',
         'supporting_image',
         'supporting_image_alt',
+        'promo_banner_enabled',
+        'promo_banner_desktop',
+        'promo_banner_desktop_alt',
+        'promo_banner_mobile',
+        'promo_banner_mobile_alt',
         'is_published',
         'published_at',
         'starts_at',
@@ -57,6 +62,7 @@ class Offer extends Model
     {
         return [
             'is_published' => 'boolean',
+            'promo_banner_enabled' => 'boolean',
             'published_at' => 'datetime',
             'starts_at' => 'datetime',
             'expires_at' => 'datetime',
@@ -92,6 +98,24 @@ class Offer extends Model
             })
             ->where(function (Builder $q) use ($now) {
                 $q->whereNull('expires_at')->orWhere('expires_at', '>', $now);
+            });
+    }
+
+    /**
+     * Offers eligible for the public promotional banner underneath blog content:
+     * published and active, banner visibility enabled, and at least one banner uploaded.
+     */
+    public function scopePromoBannerEligible(Builder $query): Builder
+    {
+        return $query
+            ->visible()
+            ->where('promo_banner_enabled', true)
+            ->where(function (Builder $q) {
+                $q->where(function (Builder $desktop) {
+                    $desktop->whereNotNull('promo_banner_desktop')->where('promo_banner_desktop', '!=', '');
+                })->orWhere(function (Builder $mobile) {
+                    $mobile->whereNotNull('promo_banner_mobile')->where('promo_banner_mobile', '!=', '');
+                });
             });
     }
 
@@ -195,6 +219,40 @@ class Offer extends Model
     public function supportingImageUrl(): ?string
     {
         return filled($this->supporting_image) ? media_url($this->supporting_image) : null;
+    }
+
+    public function promoBannerDesktopUrl(): ?string
+    {
+        return filled($this->promo_banner_desktop) ? media_url($this->promo_banner_desktop) : null;
+    }
+
+    public function promoBannerMobileUrl(): ?string
+    {
+        return filled($this->promo_banner_mobile) ? media_url($this->promo_banner_mobile) : null;
+    }
+
+    public function promoBannerDesktopAlt(): string
+    {
+        return filled($this->promo_banner_desktop_alt)
+            ? $this->promo_banner_desktop_alt
+            : $this->promoBannerAlt();
+    }
+
+    public function promoBannerMobileAlt(): string
+    {
+        return filled($this->promo_banner_mobile_alt)
+            ? $this->promo_banner_mobile_alt
+            : $this->promoBannerAlt();
+    }
+
+    public function promoBannerAlt(): string
+    {
+        return trim((string) $this->title) ?: 'Promotional offer';
+    }
+
+    public function hasPromoBanner(): bool
+    {
+        return $this->promoBannerDesktopUrl() !== null || $this->promoBannerMobileUrl() !== null;
     }
 
     public function cardImageUrl(): ?string

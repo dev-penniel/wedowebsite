@@ -6,6 +6,8 @@ use App\Models\Category;
 use App\Models\Offer;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\QaCategory;
+use App\Models\Question;
 use App\Models\Tag;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
@@ -22,6 +24,29 @@ class SitemapController extends Controller
             $urls[] = $this->entry(route('hosting'), Page::where('slug', 'hosting')->value('updated_at') ?? now(), '0.6', 'monthly');
             $urls[] = $this->entry(route('blog.index'), Post::visible()->max('updated_at') ?? now(), '0.9', 'daily');
             $urls[] = $this->entry(route('offers.index'), Offer::query()->visible()->max('updated_at') ?? now(), '0.8', 'daily');
+            $urls[] = $this->entry(route('qa.index'), Question::query()->visible()->max('updated_at') ?? now(), '0.85', 'weekly');
+
+            Question::query()
+                ->visible()
+                ->orderByDesc('published_at')
+                ->get()
+                ->each(function (Question $question) use (&$urls) {
+                    $urls[] = $this->entry(
+                        $question->url(),
+                        $question->updated_at,
+                        '0.75',
+                        'monthly'
+                    );
+                });
+
+            QaCategory::query()
+                ->active()
+                ->orderBy('sort_order')
+                ->get()
+                ->each(function (QaCategory $category) use (&$urls) {
+                    $last = $category->questions()->visible()->max('updated_at') ?? $category->updated_at;
+                    $urls[] = $this->entry($category->url(), $last, '0.65', 'weekly');
+                });
 
             Offer::query()
                 ->visible()

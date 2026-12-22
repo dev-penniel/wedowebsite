@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\OfferController as AdminOfferController;
 use App\Http\Controllers\Admin\OfferEnquiryController as AdminOfferEnquiryController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\QaCategoryController as AdminQaCategoryController;
+use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Admin\RedirectController as AdminRedirectController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\TagController as AdminTagController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HostingController;
 use App\Http\Controllers\Offers\OfferController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\Qa\QaController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SitemapController;
@@ -52,6 +55,10 @@ Route::get('/articles/{post}', [BlogController::class, 'show'])->name('blog.show
 Route::get('/offers', [OfferController::class, 'index'])->name('offers.index');
 Route::get('/offers/{offer}', [OfferController::class, 'show'])->name('offers.show');
 Route::redirect('/promotions', '/offers', 301);
+
+Route::get('/questions', [QaController::class, 'index'])->name('qa.index');
+Route::get('/questions/category/{category}', [QaController::class, 'category'])->name('qa.category');
+Route::get('/questions/{question}', [QaController::class, 'show'])->name('qa.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -113,6 +120,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::resource('offers', AdminOfferController::class)->except(['show']);
         Route::resource('offer-categories', AdminOfferCategoryController::class)
             ->parameters(['offer-categories' => 'offerCategory'])
+            ->except(['show']);
+
+        Route::post('questions/{question}/toggle', [AdminQuestionController::class, 'toggle'])->name('questions.toggle');
+        Route::resource('questions', AdminQuestionController::class)->except(['show']);
+        Route::resource('qa-categories', AdminQaCategoryController::class)
+            ->parameters(['qa-categories' => 'qaCategory'])
             ->except(['show']);
 
         Route::get('offer-enquiries', [AdminOfferEnquiryController::class, 'index'])->name('offer-enquiries.index');

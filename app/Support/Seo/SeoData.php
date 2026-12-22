@@ -288,6 +288,126 @@ class SeoData
         return $seo;
     }
 
+    public static function forQaIndex(?string $search = null, ?\App\Models\QaCategory $category = null, iterable $questions = []): static
+    {
+        $heading = $category?->name ?? setting('qa.title', 'Questions & Answers');
+        $description = $category?->description ?: setting('qa.description', setting('seo.default_description'));
+        $canonical = $category ? $category->url() : route('qa.index');
+        $title = filled($search)
+            ? 'Search: '.$search.' '.setting('seo.title_suffix')
+            : $heading.' '.setting('seo.title_suffix');
+
+        $seo = new static($title, $description, $canonical);
+        $seo->ogType = 'website';
+
+        $collection = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $heading,
+            'description' => $description,
+            'url' => $canonical,
+            'isPartOf' => ['@type' => 'WebSite', 'name' => setting('site.name'), 'url' => route('home')],
+        ];
+
+        $items = collect($questions)->values()->map(fn (\App\Models\Question $question, int $index) => [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'url' => $question->url(),
+            'name' => $question->question,
+        ])->all();
+
+        if ($items !== []) {
+            $collection['mainEntity'] = [
+                '@type' => 'ItemList',
+                'numberOfItems' => count($items),
+                'itemListElement' => $items,
+            ];
+        }
+
+        $crumbs = [
+            ['name' => 'Home', 'url' => route('home')],
+            ['name' => setting('qa.title', 'Questions & Answers'), 'url' => route('qa.index')],
+        ];
+
+        if ($category) {
+            $crumbs[] = ['name' => $category->name, 'url' => $category->url()];
+        }
+
+        $seo->schema = [
+            $collection,
+            $seo->breadcrumb($crumbs),
+        ];
+
+        return $seo;
+    }
+
+    public static function forQuestion(\App\Models\Question $question): static
+    {
+        $url = $question->url();
+        $organization = [
+            '@type' => 'Organization',
+            'name' => setting('site.name'),
+            'url' => route('home'),
+        ];
+
+        $seo = new static(
+            $question->meta_title ?: $question->question.' '.setting('seo.title_suffix'),
+            $question->meta_description ?: $question->excerptText(),
+            $url
+        );
+
+        $seo->ogTitle = $question->meta_title ?: $question->question;
+        $seo->ogDescription = $question->meta_description ?: $question->excerptText();
+        $seo->ogType = 'article';
+        $seo->publishedAt = ($question->published_at ?? $question->created_at)?->toIso8601String();
+        $seo->modifiedAt = $question->updated_at?->toIso8601String();
+
+        $answer = [
+            '@type' => 'Answer',
+            '@id' => $url.'#answer',
+            'text' => $question->answerText(),
+            'url' => $url.'#answer',
+            'dateCreated' => ($question->published_at ?? $question->created_at)?->toIso8601String(),
+            'dateModified' => $question->updated_at?->toIso8601String(),
+            'author' => $organization,
+        ];
+
+        $questionSchema = array_filter([
+            '@type' => 'Question',
+            '@id' => $url.'#question',
+            'name' => $question->question,
+            'text' => $question->question,
+            'url' => $url,
+            'dateCreated' => ($question->published_at ?? $question->created_at)?->toIso8601String(),
+            'dateModified' => $question->updated_at?->toIso8601String(),
+            'author' => $organization,
+            'answerCount' => 1,
+            'acceptedAnswer' => $answer,
+            'keywords' => $question->category?->name,
+        ], fn ($value) => $value !== null && $value !== [] && $value !== '');
+
+        $seo->schema = [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'QAPage',
+                '@id' => $url.'#qapage',
+                'name' => $question->question,
+                'description' => $seo->description,
+                'url' => $url,
+                'isPartOf' => ['@type' => 'WebSite', 'name' => setting('site.name'), 'url' => route('home')],
+                'mainEntity' => $questionSchema,
+            ],
+            $seo->breadcrumb([
+                ['name' => 'Home', 'url' => route('home')],
+                ['name' => setting('qa.title', 'Questions & Answers'), 'url' => route('qa.index')],
+                ...($question->category ? [['name' => $question->category->name, 'url' => $question->category->url()]] : []),
+                ['name' => $question->question, 'url' => $url],
+            ]),
+        ];
+
+        return $seo;
+    }
+
     public static function forArchive(string $title, ?string $description, ?string $canonical = null): static
     {
         $seo = new static($title, $description, $canonical ?: url()->current());

@@ -10,7 +10,7 @@ test('the journal index only lists live articles', function () {
     $draft = Post::factory()->draft()->create(['title' => 'A hidden draft']);
     $scheduled = Post::factory()->scheduled(now()->addWeek()->toDateTimeString())->create(['title' => 'A future article']);
 
-    $this->get('/journal')
+    $this->get('/articles')
         ->assertOk()
         ->assertSee($published->title)
         ->assertDontSee($draft->title)
@@ -72,7 +72,7 @@ test('the journal search filters by keyword and marks results noindex', function
     Post::factory()->create(['title' => 'Attribution without guesswork']);
     Post::factory()->create(['title' => 'A different article']);
 
-    $this->get('/journal?q=attribution')
+    $this->get('/articles?q=attribution')
         ->assertOk()
         ->assertSee('Attribution without guesswork')
         ->assertDontSee('A different article')

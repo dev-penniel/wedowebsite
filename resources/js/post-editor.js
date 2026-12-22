@@ -45,11 +45,12 @@ class PostImageBlot extends ImageBlot {
 Quill.register(PostImageBlot, true);
 
 export function initPostEditor(root) {
-    const textarea = root.querySelector('textarea[name="body"]');
+    const textarea = root.querySelector('textarea');
     const shell = root.querySelector('.post-editor__shell');
     const canvas = root.querySelector('.post-editor__canvas');
     const toolbar = root.querySelector('.post-editor__toolbar');
-    const toggle = document.querySelector('[data-post-editor-toggle]');
+    const toggle = root.closest('form')?.querySelector('[data-post-editor-toggle]')
+        ?? document.querySelector('[data-post-editor-toggle]');
 
     if (!textarea || !shell || !canvas || !toolbar) {
         return;
@@ -89,7 +90,7 @@ export function initPostEditor(root) {
 
     quill = new Quill(canvas, {
         theme: 'snow',
-        placeholder: 'Write your article...',
+        placeholder: root.dataset.editorPlaceholder || 'Write your content...',
         formats: [
             'header', 'bold', 'italic', 'underline', 'strike',
             'blockquote', 'list', 'link', 'image', 'code-block', 'code', 'divider',
@@ -143,7 +144,7 @@ export function initPostEditor(root) {
     }
 
     const editor = quill.root;
-    editor.setAttribute('aria-label', 'Article body');
+    editor.setAttribute('aria-label', root.dataset.editorLabel || 'Content');
     editor.setAttribute('spellcheck', 'true');
 
     quill.on('text-change', () => {

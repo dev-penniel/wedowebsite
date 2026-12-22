@@ -44,6 +44,8 @@
                 <article id="article-body" class="prose-wedo">
                     {!! $bodyHtml !!}
 
+                    @include('blog.partials.promo-banner', ['offers' => $promoBanners ?? collect()])
+
                     @if ($post->tags->isNotEmpty())
                         <div class="article-footer">
                             <div class="journal-sidebar-title">Tagged</div>

@@ -41,53 +41,16 @@
                     <textarea id="short_description" name="short_description" rows="3" class="a-input" maxlength="600" placeholder="Short summary shown on offer cards and in search results.">{{ old('short_description', $offer->short_description) }}</textarea>
                 </div>
 
-                <div class="mt-4">
-                    @php($editorBody = \App\Services\PostContent::toEditorHtml(old('body', $offer->body)))
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="a-label" for="body">Offer description</label>
-                        <div class="flex items-center gap-2">
-                            <span class="text-[10px] text-muted">Visual editor &mdash; no Markdown needed</span>
-                            <button type="button" class="a-btn a-btn-ghost a-btn-sm" data-post-editor-toggle hidden>
-                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                                <span data-post-editor-toggle-label>Preview</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="post-editor mt-1" data-post-editor>
-                        <textarea id="body" name="body" rows="20" class="a-input post-editor__fallback font-mono text-[12.5px] leading-6" placeholder="Describe the offer...">{{ $editorBody }}</textarea>
-                        <div class="post-editor__shell" hidden>
-                            <div id="post-editor-toolbar" class="post-editor__toolbar" role="toolbar" aria-label="Text formatting">
-                                <span class="ql-formats">
-                                    <button type="button" class="ql-undo" title="Undo" aria-label="Undo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-                                    <button type="button" class="ql-redo" title="Redo" aria-label="Redo"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
-                                </span>
-                                <span class="ql-formats">
-                                    <button type="button" class="ql-header" value="2" title="Heading 2" aria-label="Heading 2">H2</button>
-                                    <button type="button" class="ql-header" value="3" title="Heading 3" aria-label="Heading 3">H3</button>
-                                    <button type="button" class="ql-header" value="4" title="Heading 4" aria-label="Heading 4">H4</button>
-                                </span>
-                                <span class="ql-formats">
-                                    <button type="button" class="ql-bold" title="Bold" aria-label="Bold"></button>
-                                    <button type="button" class="ql-italic" title="Italic" aria-label="Italic"></button>
-                                    <button type="button" class="ql-underline" title="Underline" aria-label="Underline"></button>
-                                    <button type="button" class="ql-strike" title="Strikethrough" aria-label="Strikethrough"></button>
-                                </span>
-                                <span class="ql-formats">
-                                    <button type="button" class="ql-blockquote" title="Blockquote" aria-label="Blockquote"></button>
-                                    <button type="button" class="ql-code-block" title="Code block" aria-label="Code block"></button>
-                                    <button type="button" class="ql-list" value="ordered" title="Numbered list" aria-label="Numbered list"></button>
-                                    <button type="button" class="ql-list" value="bullet" title="Bulleted list" aria-label="Bulleted list"></button>
-                                </span>
-                                <span class="ql-formats">
-                                    <button type="button" class="ql-link" title="Link" aria-label="Insert or edit link"></button>
-                                    <button type="button" class="ql-image" title="Image" aria-label="Insert image"></button>
-                                    <button type="button" class="ql-clean" title="Clear formatting" aria-label="Clear formatting"></button>
-                                </span>
-                            </div>
-                            <div id="post-editor-canvas" class="post-editor__canvas"></div>
-                        </div>
-                    </div>
-                </div>
+                <x-admin.rich-text-editor
+                    name="body"
+                    label="Offer description"
+                    :value="old('body', $offer->body)"
+                    placeholder="Describe the offer..."
+                    help="Visual editor — no Markdown needed"
+                    editor-label="Offer description"
+                    :rows="20"
+                    class="mt-4"
+                />
             </div>
 
             <div class="admin-card p-5">
@@ -157,6 +120,80 @@
                 @if ($offer->exists && $offer->enquiries_count > 0)
                     <p class="mt-3 text-[10px] text-muted">{{ $offer->enquiries_count }} {{ \Illuminate\Support\Str::plural('enquiry', $offer->enquiries_count) }} linked to this offer. <a href="{{ route('admin.offer-enquiries.index', ['offer' => $offer->id]) }}" class="text-orange">View enquiries</a></p>
                 @endif
+            </div>
+
+            <div class="admin-card p-5">
+                <h2 class="font-display text-base font-semibold">Promotional Banner</h2>
+                <p class="mt-1 text-[11px] text-muted">Displayed directly underneath blog post content. Only published, active offers with a promotional banner uploaded and this option enabled will appear.</p>
+
+                <input type="hidden" name="promo_banner_enabled" value="0" />
+                <label class="mt-4 flex items-start gap-2 text-xs">
+                    <input type="checkbox" name="promo_banner_enabled" value="1" class="mt-0.5 h-4 w-4 accent-orange" @checked(old('promo_banner_enabled', $offer->promo_banner_enabled)) />
+                    <span>
+                        <strong class="block font-semibold">Display on Promotional Banner</strong>
+                        <span class="text-[10px] text-muted">Enable this offer in the rotating blog promotional banner.</span>
+                    </span>
+                </label>
+
+                <div class="mt-5 border-t border-black/5 pt-4">
+                    <h3 class="text-xs font-semibold">Desktop banner <span class="font-normal text-muted">(728 &times; 90)</span></h3>
+
+                    @if ($offer->promoBannerDesktopUrl())
+                        <img src="{{ $offer->promoBannerDesktopUrl() }}" alt="{{ $offer->promoBannerDesktopAlt() }}" class="mt-3 w-full border border-black/10" />
+                    @endif
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_desktop_upload">Upload desktop banner</label>
+                        <input id="promo_banner_desktop_upload" type="file" name="promo_banner_desktop_upload" accept="image/*" class="a-input" />
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_desktop">Or image path</label>
+                        <input id="promo_banner_desktop" type="text" name="promo_banner_desktop" value="{{ old('promo_banner_desktop', $offer->promo_banner_desktop) }}" class="a-input" placeholder="media/... or images/..." />
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_desktop_alt">Desktop alt text</label>
+                        <input id="promo_banner_desktop_alt" type="text" name="promo_banner_desktop_alt" value="{{ old('promo_banner_desktop_alt', $offer->promo_banner_desktop_alt) }}" class="a-input" maxlength="190" placeholder="Describe the desktop banner" />
+                    </div>
+
+                    @if ($offer->promoBannerDesktopUrl())
+                        <label class="mt-3 flex items-center gap-2 text-[11px] text-muted">
+                            <input type="checkbox" name="remove_promo_banner_desktop" value="1" class="h-4 w-4 accent-orange" @checked(old('remove_promo_banner_desktop')) />
+                            Remove desktop banner
+                        </label>
+                    @endif
+                </div>
+
+                <div class="mt-5 border-t border-black/5 pt-4">
+                    <h3 class="text-xs font-semibold">Mobile banner <span class="font-normal text-muted">(300 &times; 250)</span></h3>
+
+                    @if ($offer->promoBannerMobileUrl())
+                        <img src="{{ $offer->promoBannerMobileUrl() }}" alt="{{ $offer->promoBannerMobileAlt() }}" class="mt-3 w-full max-w-[300px] border border-black/10" />
+                    @endif
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_mobile_upload">Upload mobile banner</label>
+                        <input id="promo_banner_mobile_upload" type="file" name="promo_banner_mobile_upload" accept="image/*" class="a-input" />
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_mobile">Or image path</label>
+                        <input id="promo_banner_mobile" type="text" name="promo_banner_mobile" value="{{ old('promo_banner_mobile', $offer->promo_banner_mobile) }}" class="a-input" placeholder="media/... or images/..." />
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="a-label" for="promo_banner_mobile_alt">Mobile alt text</label>
+                        <input id="promo_banner_mobile_alt" type="text" name="promo_banner_mobile_alt" value="{{ old('promo_banner_mobile_alt', $offer->promo_banner_mobile_alt) }}" class="a-input" maxlength="190" placeholder="Describe the mobile banner" />
+                    </div>
+
+                    @if ($offer->promoBannerMobileUrl())
+                        <label class="mt-3 flex items-center gap-2 text-[11px] text-muted">
+                            <input type="checkbox" name="remove_promo_banner_mobile" value="1" class="h-4 w-4 accent-orange" @checked(old('remove_promo_banner_mobile')) />
+                            Remove mobile banner
+                        </label>
+                    @endif
+                </div>
             </div>
 
             <div class="admin-card p-5">
